@@ -1,0 +1,135 @@
+{
+ "when": "2026-12-18",
+ "cases": 32,
+ "results": {
+  "text": {
+   "seeded": 40,
+   "caught": 40,
+   "catchRate": 100,
+   "falseAlarms": 0,
+   "shownOnlyAsMisread": 0,
+   "unreadFlags": 0,
+   "perKind": {
+    "age_over": {
+     "seeded": 3,
+     "caught": 3
+    },
+    "fatherName_mismatch": {
+     "seeded": 7,
+     "caught": 7
+    },
+    "dob_mismatch": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "name_mismatch": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "domicile_outside": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "marks_below": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "missing_doc": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "income_over": {
+     "seeded": 5,
+     "caught": 5
+    }
+   },
+   "misses": []
+  },
+  "clean": {
+   "seeded": 40,
+   "caught": 40,
+   "catchRate": 100,
+   "falseAlarms": 0,
+   "shownOnlyAsMisread": 0,
+   "unreadFlags": 0,
+   "perKind": {
+    "age_over": {
+     "seeded": 3,
+     "caught": 3
+    },
+    "fatherName_mismatch": {
+     "seeded": 7,
+     "caught": 7
+    },
+    "dob_mismatch": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "name_mismatch": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "domicile_outside": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "marks_below": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "missing_doc": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "income_over": {
+     "seeded": 5,
+     "caught": 5
+    }
+   },
+   "misses": []
+  },
+  "phone": {
+   "seeded": 40,
+   "caught": 40,
+   "catchRate": 100,
+   "falseAlarms": 0,
+   "shownOnlyAsMisread": 0,
+   "unreadFlags": 0,
+   "perKind": {
+    "age_over": {
+     "seeded": 3,
+     "caught": 3
+    },
+    "fatherName_mismatch": {
+     "seeded": 7,
+     "caught": 7
+    },
+    "dob_mismatch": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "name_mismatch": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "domicile_outside": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "marks_below": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "missing_doc": {
+     "seeded": 5,
+     "caught": 5
+    },
+    "income_over": {
+     "seeded": 5,
+     "caught": 5
+    }
+   },
+   "misses": []
+  }
+ }
+}

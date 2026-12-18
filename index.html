@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaghaz: check your scholarship papers before you apply</title>
+<meta name="description" content="Kaghaz reads a scholarship or admission ad and your document photos, and flags what can get your application rejected: name spellings, dates, marks, domicile, income and missing papers.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Kaghaz <span lang="ur">کاغذ</span></h1>
+  <p class="tag">Check your scholarship or admission papers before you apply. Five agents read the ad and your documents and point at anything that can get the application rejected.</p>
+  <p class="privacy">Your photos are read inside this browser and never uploaded. ID numbers are hidden as soon as they are read.</p>
+</header>
+<main>
+<section>
+  <h2>1. The ad</h2>
+  <label for="ad-text">Paste the ad's text</label>
+  <textarea id="ad-text" rows="8" placeholder="Paste the eligibility, documents and last date from the ad"></textarea>
+  <label class="file">Or read a photo of the ad <input type="file" id="ad-photo" accept="image/*"></label>
+</section>
+
+<section>
+  <h2>2. Your documents</h2>
+  <p class="hint">Matric and Intermediate certificates, ID card or B-Form, domicile, income certificate. A flat photo in daylight reads best.</p>
+  <label class="file">Add photos <input type="file" id="doc-photos" accept="image/*" multiple></label>
+  <button type="button" id="sample">Try a made-up sample</button>
+  <div id="docs"></div>
+</section>
+
+<section>
+  <h2>3. Check</h2>
+  <label>Today's date <input type="date" id="today"></label>
+  <button type="button" id="run">Check my application</button>
+  <p id="busy" class="hint" hidden></p>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div id="result" hidden>
+    <p id="summary" class="big"></p>
+    <div id="flags"></div>
+    <h3>What to do next</h3>
+    <ol id="steps"></ol>
+    <details id="trace-box"><summary>What each agent did</summary><ol id="trace"></ol></details>
+    <div class="row">
+      <select id="lang"><option>Urdu</option><option>Roman Urdu</option><option>English</option><option>Punjabi</option><option>Pashto</option><option>Sindhi</option></select>
+      <button type="button" id="explain">Explain this to me</button>
+    </div>
+    <p id="explanation" class="explain" hidden></p>
+  </div>
+</section>
+
+<section>
+  <details id="settings">
+    <summary>Settings: optional model and key</summary>
+    <p class="hint">Everything above works without a key. A key lets a model explain the result in your language and look for ad rules the Scout missed. The model gets the ad and the flags, never your photos. The key stays in this tab only.</p>
+    <label>API address <input id="s-base" type="url" autocomplete="off" value="https://generativelanguage.googleapis.com/v1beta/openai"></label>
+    <label>Model <input id="s-model" autocomplete="off" value="gemini-3.8-flash"></label>
+    <label>API key <input id="s-key" type="password" autocomplete="off"></label>
+    <button type="button" id="model-scout">Find more ad rules with the model</button>
+    <button type="button" id="s-clear">Delete key</button>
+    <p id="model-note" class="hint"></p>
+  </details>
+</section>
+<p class="hint foot">Kaghaz checks only what the ad says and what can be read on your papers. The scholarship office decides. Samples are made up and marked SAMPLE.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

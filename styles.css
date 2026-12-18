@@ -1,0 +1,31 @@
+:root { --ink:#1d1b16; --muted:#6b665b; --line:#ddd6c6; --accent:#7a4b12; --bg:#faf7f0; --high:#a4262c; --medium:#a45a00; --low:#4f5d75; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; color:var(--ink); background:var(--bg); }
+header, main { max-width:920px; margin:0 auto; padding:1rem; }
+h1 { margin:.2rem 0; color:var(--accent); }
+.tag { margin:0 0 .3rem; }
+.privacy, .hint { color:var(--muted); font-size:.9rem; }
+section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem; margin:1rem 0; }
+h2 { margin-top:0; font-size:1.15rem; }
+label { display:flex; flex-direction:column; gap:.2rem; font-size:.9rem; margin:.4rem 0; }
+label.file { display:inline-flex; }
+textarea, input, select { font:inherit; padding:.45rem; border:1px solid var(--line); border-radius:6px; width:100%; }
+input[type=file] { border:0; padding:0; }
+button { font:inherit; padding:.5rem .9rem; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; margin:.3rem .3rem .3rem 0; }
+button[type=button].quiet, #sample, #s-clear { background:#eee7d8; color:var(--ink); }
+.error { color:var(--high); }
+.big { font-size:1.25rem; font-weight:600; }
+.doc { display:grid; grid-template-columns:140px 1fr; gap:.8rem; border-top:1px solid var(--line); padding:.6rem 0; }
+.doc img { width:140px; border-radius:4px; border:1px solid var(--line); }
+.doc textarea { font-size:.85rem; }
+.flag { border-left:5px solid var(--low); padding:.5rem .8rem; margin:.6rem 0; background:#fbfaf6; }
+.flag.high { border-color:var(--high); } .flag.medium { border-color:var(--medium); } .flag.info { border-color:var(--line); }
+.flag h4 { margin:0 0 .2rem; }
+.sev { font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+.ev { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.4rem; }
+.ev figure { margin:0; font-size:.8rem; color:var(--muted); max-width:100%; }
+.ev canvas { display:block; max-width:420px; width:100%; border:1px solid var(--line); border-radius:4px; }
+.ev blockquote { margin:0; padding:.3rem .5rem; background:#f3eee2; border-radius:4px; font-size:.85rem; color:var(--ink); }
+.row { display:flex; gap:.5rem; align-items:center; margin-top:1rem; } .row select { width:auto; }
+.explain { white-space:pre-wrap; background:#f3eee2; padding:.8rem; border-radius:6px; }
+.foot { text-align:center; }

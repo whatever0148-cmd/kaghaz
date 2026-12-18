@@ -1,0 +1,1367 @@
+{
+ "ads": [
+  {
+   "id": "ad1",
+   "text": "SAMPLE Merit Scholarship 2027 (fictional)\nEligibility: Intermediate (FSc/ICS/FA) passed with at least 60% marks.\nMonthly family income should not exceed Rs. 50,000.\nApplicants must hold domicile of Punjab.\nAge not more than 22 years on 31-01-2027.\nLast date to apply: 15 January 2027\nRequired documents:\n- Copy of Matric and Intermediate certificates\n- Domicile certificate\n- Income certificate of father/guardian\n- B-Form or CNIC"
+  },
+  {
+   "id": "ad2",
+   "text": "SAMPLE Need-Based Grant for Undergraduate Study (fictional)\nWho can apply: students of Sindh domicile who scored 70% or above in HSSC.\nFamily income: up to PKR 60,000 per month.\nDeadline: 28-02-2027\nAttach: HSSC result card, domicile, income proof and CNIC/B-Form copy."
+  },
+  {
+   "id": "ad3",
+   "text": "SAMPLE National Talent Award (fictional)\nOpen to all provinces.\nMinimum 65% marks in Intermediate.\nAnnual family income not more than Rs 900,000.\nMaximum age 24 years.\nClosing date: March 10, 2027\nDocuments required: SSC and HSSC certificates, income certificate, CNIC or B-Form, two photographs."
+  }
+ ],
+ "today": "2026-12-20",
+ "cases": [
+  {
+   "id": "s01",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Noor Iqbal\nFather's Name: Tariq Iqbal\nDate of Birth: 09-08-2002\nRoll No: 182422\nMarks Obtained: 1015 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s01-matric.png",
+     "phone": "img/s01-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Noor Iqbal\nFather's Name: Tariq Iqbal\nDate of Birth: 09-08-2002\nMarks Obtained: 972 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s01-inter.png",
+     "phone": "img/s01-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Noor Iqbal\nSon/Daughter of: Tarik Iqbal\nDistrict: Lahore\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s01-domicile.png",
+     "phone": "img/s01-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Noor Iqbal\nFather/Guardian Name: Tariq Iqbal\nMonthly Family Income: Rs. 45,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s01-income.png",
+     "phone": "img/s01-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Noor Iqbal\nFather Name: Tariq Iqbal\nDate of Birth: 09-08-2002\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s01-id.png",
+     "phone": "img/s01-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "age_over",
+     "doc": "id"
+    },
+    {
+     "kind": "fatherName_mismatch",
+     "doc": "domicile"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Hassan Javed\nFather's Name: Abdal Javed\nDate of Birth: 09-02-2006\nMarks Obtained: 814 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s02-inter.png",
+     "phone": "img/s02-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Hassan Javed\nSon/Daughter of: Abdul Javed\nDistrict: Hyderabad\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s02-domicile.png",
+     "phone": "img/s02-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Hassan Javed\nFather/Guardian Name: Abdul Javed\nMonthly Family Income: Rs. 48,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s02-income.png",
+     "phone": "img/s02-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Hassan Javed\nFather Name: Abdul Javed\nDate of Birth: 09-02-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s02-id.png",
+     "phone": "img/s02-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "dob_mismatch",
+     "doc": "inter"
+    },
+    {
+     "kind": "fatherName_mismatch",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Fatima Butt\nFather's Name: Imran Iqbal\nDate of Birth: 22-01-1999\nRoll No: 547906\nMarks Obtained: 1036 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s03-matric.png",
+     "phone": "img/s03-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Fatimah Butt\nFather's Name: Imran Iqbal\nDate of Birth: 22-01-1999\nMarks Obtained: 880 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s03-inter.png",
+     "phone": "img/s03-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Fatima Butt\nFather/Guardian Name: Imran Iqbal\nMonthly Family Income: Rs. 42,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s03-income.png",
+     "phone": "img/s03-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Fatima Butt\nFather Name: Imran Iqbal\nDate of Birth: 22-01-1999\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s03-id.png",
+     "phone": "img/s03-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "name_mismatch",
+     "doc": "inter"
+    },
+    {
+     "kind": "age_over",
+     "doc": "id"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Rabia Malik\nFather's Name: Arshad Malik\nDate of Birth: 20-07-2007\nRoll No: 193571\nMarks Obtained: 939 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s04-matric.png",
+     "phone": "img/s04-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Rabia Malik\nFather's Name: Arshad Malik\nDate of Birth: 20-07-2007\nMarks Obtained: 572 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s04-inter.png",
+     "phone": "img/s04-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Rabia Malik\nSon/Daughter of: Arshad Malik\nDistrict: Karachi\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s04-domicile.png",
+     "phone": "img/s04-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Rabia Malik\nFather/Guardian Name: Arshad Malik\nMonthly Family Income: Rs. 35,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s04-income.png",
+     "phone": "img/s04-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Rabia Malik\nFather Name: Arshad Malik\nDate of Birth: 20-07-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s04-id.png",
+     "phone": "img/s04-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "domicile_outside",
+     "doc": "domicile"
+    },
+    {
+     "kind": "marks_below",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Usman Khan\nSon/Daughter of: Zahid Akhtar\nDistrict: Hyderabad\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s05-domicile.png",
+     "phone": "img/s05-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Osman Khan\nFather/Guardian Name: Zahid Akhtar\nMonthly Family Income: Rs. 42,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s05-income.png",
+     "phone": "img/s05-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Usman Khan\nFather Name: Zahid Akhtar\nDate of Birth: 22-12-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s05-id.png",
+     "phone": "img/s05-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "name_mismatch",
+     "doc": "income"
+    },
+    {
+     "kind": "missing_doc",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Talha Aslam\nFather's Name: Khalid Kahn\nDate of Birth: 21-04-2008\nRoll No: 221586\nMarks Obtained: 865 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s06-matric.png",
+     "phone": "img/s06-matric-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Talha Aslam\nFather/Guardian Name: Khalid Khan\nMonthly Family Income: Rs. 28,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s06-income.png",
+     "phone": "img/s06-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Talha Aslam\nFather Name: Khalid Khan\nDate of Birth: 21-04-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s06-id.png",
+     "phone": "img/s06-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "fatherName_mismatch",
+     "doc": "matric"
+    },
+    {
+     "kind": "missing_doc",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Hira Akhtar\nFather's Name: Ghulam Akhtar\nDate of Birth: 09-10-2007\nRoll No: 791568\nMarks Obtained: 1043 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s07-matric.png",
+     "phone": "img/s07-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Hira Akhtar\nFather's Name: Ghulam Akhtar\nDate of Birth: 09-10-2006\nMarks Obtained: 815 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s07-inter.png",
+     "phone": "img/s07-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Hira Akhtar\nFather/Guardian Name: Ghulam Akhtar\nMonthly Family Income: Rs. 42,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s07-income.png",
+     "phone": "img/s07-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Hira Akhtar\nFather Name: Ghulam Akhtar\nDate of Birth: 09-10-2006\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s07-id.png",
+     "phone": "img/s07-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "dob_mismatch",
+     "doc": "matric"
+    },
+    {
+     "kind": "missing_doc",
+     "doc": "domicile"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Mehwish Siddiqui\nFather's Name: Abdul Siddiqui\nDate of Birth: 17-06-2007\nMarks Obtained: 914 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s08-inter.png",
+     "phone": "img/s08-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Mehwish Siddiqui\nSon/Daughter of: Abdul Siddiqui\nDistrict: Hyderabad\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s08-domicile.png",
+     "phone": "img/s08-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Mehwish Siddiqui\nFather/Guardian Name: Abdal Siddiqui\nMonthly Family Income: Rs. 58,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s08-income.png",
+     "phone": "img/s08-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Mehwish Siddiqui\nFather Name: Abdul Siddiqui\nDate of Birth: 17-06-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s08-id.png",
+     "phone": "img/s08-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "fatherName_mismatch",
+     "doc": "income"
+    },
+    {
+     "kind": "dob_mismatch",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Iqra Butt\nFather's Name: Khalid Butt\nDate of Birth: 23-08-2006\nRoll No: 547285\nMarks Obtained: 861 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s09-matric.png",
+     "phone": "img/s09-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Iqra Butt\nFather's Name: Khalid Butt\nDate of Birth: 23-08-2006\nMarks Obtained: 693 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s09-inter.png",
+     "phone": "img/s09-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Iqra Butt\nFather/Guardian Name: Khalid Butt\nMonthly Family Income: Rs. 80,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s09-income.png",
+     "phone": "img/s09-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Iqra Butt\nFather Name: Khalid Butt\nDate of Birth: 23-08-2006\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s09-id.png",
+     "phone": "img/s09-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "marks_below",
+     "doc": "inter"
+    },
+    {
+     "kind": "income_over",
+     "doc": "income"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Hassan Aslam\nFather's Name: Shahid Javed\nDate of Birth: 27-02-2006\nRoll No: 549456\nMarks Obtained: 908 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s10-matric.png",
+     "phone": "img/s10-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Hassan Aslam\nFather's Name: Shahid Javed\nDate of Birth: 27-02-2006\nMarks Obtained: 990 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s10-inter.png",
+     "phone": "img/s10-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Hassan Aslam\nSon/Daughter of: Shahid Javed\nDistrict: Karachi\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s10-domicile.png",
+     "phone": "img/s10-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Hassan Aslam\nFather/Guardian Name: Shahid Javed\nMonthly Family Income: Rs. 28,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s10-income.png",
+     "phone": "img/s10-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Hassan Aslam\nFather Name: Shahid Javed\nDate of Birth: 27-02-2006\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s10-id.png",
+     "phone": "img/s10-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "domicile_outside",
+     "doc": "domicile"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Maryam Shah\nFather's Name: Tariq Shah\nDate of Birth: 13-10-2007\nMarks Obtained: 974 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s11-inter.png",
+     "phone": "img/s11-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Maryam Shah\nSon/Daughter of: Tariq Shah\nDistrict: Lahore\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s11-domicile.png",
+     "phone": "img/s11-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Maryam Shah\nFather/Guardian Name: Tariq Shah\nMonthly Family Income: Rs. 75,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s11-income.png",
+     "phone": "img/s11-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Maryam Shah\nFather Name: Tariq Shah\nDate of Birth: 13-10-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s11-id.png",
+     "phone": "img/s11-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "income_over",
+     "doc": "income"
+    },
+    {
+     "kind": "domicile_outside",
+     "doc": "domicile"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Iqra Anwar\nFather's Name: Muhammad Khan\nDate of Birth: 25-07-2008\nMarks Obtained: 827 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s12-inter.png",
+     "phone": "img/s12-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Iqraa Anwar\nFather/Guardian Name: Muhammad Khan\nMonthly Family Income: Rs. 35,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s12-income.png",
+     "phone": "img/s12-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Iqra Anwar\nFather Name: Muhammad Khan\nDate of Birth: 25-07-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s12-id.png",
+     "phone": "img/s12-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "missing_doc",
+     "doc": "matric"
+    },
+    {
+     "kind": "name_mismatch",
+     "doc": "income"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Rabia Rehman\nFather's Name: Muhammad Javed\nDate of Birth: 10-05-2007\nRoll No: 962716\nMarks Obtained: 863 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s13-matric.png",
+     "phone": "img/s13-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Rabia Rehman\nFather's Name: Muhammad Javed\nDate of Birth: 10-05-2007\nMarks Obtained: 638 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s13-inter.png",
+     "phone": "img/s13-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Rabia Rehman\nSon/Daughter of: Muhammad Jawed\nDistrict: Gujranwala\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s13-domicile.png",
+     "phone": "img/s13-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Rabia Rehman\nFather/Guardian Name: Muhammad Javed\nMonthly Family Income: Rs. 48,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s13-income.png",
+     "phone": "img/s13-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Rabia Rehman\nFather Name: Muhammad Javed\nDate of Birth: 10-05-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s13-id.png",
+     "phone": "img/s13-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "marks_below",
+     "doc": "inter"
+    },
+    {
+     "kind": "fatherName_mismatch",
+     "doc": "domicile"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Hasan Iqbal\nFather's Name: Khalid Malik\nDate of Birth: 20-03-2007\nMarks Obtained: 900 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s14-inter.png",
+     "phone": "img/s14-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Hassan Iqbal\nSon/Daughter of: Khalid Malik\nDistrict: Hyderabad\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s14-domicile.png",
+     "phone": "img/s14-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Hassan Iqbal\nFather/Guardian Name: Khalid Malik\nMonthly Family Income: Rs. 65,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s14-income.png",
+     "phone": "img/s14-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Hassan Iqbal\nFather Name: Khalid Malik\nDate of Birth: 20-03-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s14-id.png",
+     "phone": "img/s14-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "name_mismatch",
+     "doc": "inter"
+    },
+    {
+     "kind": "income_over",
+     "doc": "income"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Areeba Anwar\nFather's Name: Nasir Anwar\nDate of Birth: 12-10-2007\nRoll No: 873450\nMarks Obtained: 1034 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s15-matric.png",
+     "phone": "img/s15-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Areeba Anwar\nFather's Name: Nasir Anwar\nDate of Birth: 12-10-2007\nMarks Obtained: 671 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s15-inter.png",
+     "phone": "img/s15-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Areeba Anwar\nFather/Guardian Name: Nasir Anwer\nMonthly Family Income: Rs. 45,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s15-income.png",
+     "phone": "img/s15-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Areeba Anwar\nFather Name: Nasir Anwar\nDate of Birth: 12-10-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s15-id.png",
+     "phone": "img/s15-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "marks_below",
+     "doc": "inter"
+    },
+    {
+     "kind": "fatherName_mismatch",
+     "doc": "income"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Ayesha Rehman\nFather's Name: Imran Rehman\nDate of Birth: 16-03-2008\nRoll No: 850169\nMarks Obtained: 1025 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s16-matric.png",
+     "phone": "img/s16-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Ayesha Rehman\nFather's Name: Imran Rehman\nDate of Birth: 16-03-2009\nMarks Obtained: 789 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s16-inter.png",
+     "phone": "img/s16-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Ayesha Rehman\nSon/Daughter of: Imran Rehman\nDistrict: Faisalabad\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s16-domicile.png",
+     "phone": "img/s16-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Ayesha Rehman\nFather/Guardian Name: Imran Rehman\nMonthly Family Income: Rs. 45,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s16-income.png",
+     "phone": "img/s16-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Ayesha Rehman\nFather Name: Imran Rehman\nDate of Birth: 16-03-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s16-id.png",
+     "phone": "img/s16-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "dob_mismatch",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Hassan Aslam\nFather's Name: Khalid Aslam\nDate of Birth: 02-03-2007\nMarks Obtained: 715 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s17-inter.png",
+     "phone": "img/s17-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Hassan Aslam\nSon/Daughter of: Khalid Aslam\nDistrict: Karachi\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s17-domicile.png",
+     "phone": "img/s17-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Hassan Aslam\nFather/Guardian Name: Khalid Aslam\nMonthly Family Income: Rs. 28,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s17-income.png",
+     "phone": "img/s17-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Hassan Aslam\nFather Name: Khalid Aslam\nDate of Birth: 02-03-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s17-id.png",
+     "phone": "img/s17-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "marks_below",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Rabia Khan\nFather's Name: Zahid Khan\nDate of Birth: 28-11-2007\nRoll No: 511973\nMarks Obtained: 1029 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s18-matric.png",
+     "phone": "img/s18-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Rabia Khan\nFather's Name: Zahid Khan\nDate of Birth: 28-11-2007\nMarks Obtained: 1005 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s18-inter.png",
+     "phone": "img/s18-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Rabia Khan\nFather/Guardian Name: Zahid Khan\nMonthly Family Income: Rs. 90,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s18-income.png",
+     "phone": "img/s18-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Rabia Khan\nFather Name: Zahid Khan\nDate of Birth: 28-11-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s18-id.png",
+     "phone": "img/s18-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "income_over",
+     "doc": "income"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Maryam Butt\nFather's Name: Arshad Butt\nDate of Birth: 09-05-2007\nRoll No: 471932\nMarks Obtained: 924 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s19-matric.png",
+     "phone": "img/s19-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Maryam Butt\nFather's Name: Arshad Butt\nDate of Birth: 09-05-2007\nMarks Obtained: 910 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s19-inter.png",
+     "phone": "img/s19-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Maryam Butt\nSon/Daughter of: Arshad Butt\nDistrict: Karachi\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s19-domicile.png",
+     "phone": "img/s19-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Maryam Butt\nFather/Guardian Name: Arshad Butt\nMonthly Family Income: Rs. 45,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s19-income.png",
+     "phone": "img/s19-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Maryam Butt\nFather Name: Arshad Butt\nDate of Birth: 09-05-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s19-id.png",
+     "phone": "img/s19-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "domicile_outside",
+     "doc": "domicile"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Areeba Rehman\nFather's Name: Ghulam Javed\nDate of Birth: 02-03-2006\nMarks Obtained: 962 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s20-inter.png",
+     "phone": "img/s20-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Areeba Rehman\nSon/Daughter of: Ghulam Javed\nDistrict: Karachi\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s20-domicile.png",
+     "phone": "img/s20-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Areeba Rehman\nFather/Guardian Name: Ghulam Javed\nMonthly Family Income: Rs. 65,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s20-income.png",
+     "phone": "img/s20-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Areeba Rehman\nFather Name: Ghulam Javed\nDate of Birth: 02-03-2006\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s20-id.png",
+     "phone": "img/s20-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "income_over",
+     "doc": "income"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Maryam Akhtar\nFather's Name: Zahid Aslam\nDate of Birth: 22-01-2008\nRoll No: 860694\nMarks Obtained: 872 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s21-matric.png",
+     "phone": "img/s21-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Maryam Akhtar\nFather's Name: Zahid Aslam\nDate of Birth: 22-01-2009\nMarks Obtained: 1011 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s21-inter.png",
+     "phone": "img/s21-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Maryam Akhtar\nFather/Guardian Name: Zahid Aslam\nMonthly Family Income: Rs. 45,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s21-income.png",
+     "phone": "img/s21-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Maryam Akhtar\nFather Name: Zahid Aslam\nDate of Birth: 22-01-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s21-id.png",
+     "phone": "img/s21-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "dob_mismatch",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Maryam Raza\nFather's Name: Nasir Iqbal\nDate of Birth: 17-02-2008\nMarks Obtained: 1031 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s22-inter.png",
+     "phone": "img/s22-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Maryam Raza\nSon/Daughter of: Nasir Iqbal\nDistrict: Lahore\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s22-domicile.png",
+     "phone": "img/s22-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Maryam Raza\nFather/Guardian Name: Nasir Iqbal\nMonthly Family Income: Rs. 42,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s22-income.png",
+     "phone": "img/s22-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Maryam Raza\nFather Name: Nasir Iqbal\nDate of Birth: 17-02-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s22-id.png",
+     "phone": "img/s22-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "missing_doc",
+     "doc": "matric"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Bilal Javed\nFather's Name: Shaheed Javed\nDate of Birth: 05-02-2008\nMarks Obtained: 803 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s23-inter.png",
+     "phone": "img/s23-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Bilal Javed\nSon/Daughter of: Shahid Javed\nDistrict: Karachi\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s23-domicile.png",
+     "phone": "img/s23-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Bilal Javed\nFather/Guardian Name: Shahid Javed\nMonthly Family Income: Rs. 35,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s23-income.png",
+     "phone": "img/s23-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Bilal Javed\nFather Name: Shahid Javed\nDate of Birth: 05-02-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s23-id.png",
+     "phone": "img/s23-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "fatherName_mismatch",
+     "doc": "inter"
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Sana Javed\nFather's Name: Nasir Javed\nDate of Birth: 04-07-2008\nRoll No: 684847\nMarks Obtained: 847 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s24-matric.png",
+     "phone": "img/s24-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Sana Javed\nFather's Name: Nasir Javed\nDate of Birth: 04-07-2008\nMarks Obtained: 941 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s24-inter.png",
+     "phone": "img/s24-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Sana Jawed\nFather/Guardian Name: Nasir Javed\nMonthly Family Income: Rs. 52,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s24-income.png",
+     "phone": "img/s24-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Sana Javed\nFather Name: Nasir Javed\nDate of Birth: 04-07-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s24-id.png",
+     "phone": "img/s24-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "name_mismatch",
+     "doc": "income"
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Fatima Khan\nFather's Name: Zahid Khan\nDate of Birth: 03-09-2002\nRoll No: 853768\nMarks Obtained: 881 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s25-matric.png",
+     "phone": "img/s25-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Fatima Khan\nFather's Name: Zahid Khan\nDate of Birth: 03-09-2002\nMarks Obtained: 833 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s25-inter.png",
+     "phone": "img/s25-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Fatima Khan\nSon/Daughter of: Zahid Khan\nDistrict: Lahore\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s25-domicile.png",
+     "phone": "img/s25-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Fatima Khan\nFather/Guardian Name: Zahid Khan\nMonthly Family Income: Rs. 45,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s25-income.png",
+     "phone": "img/s25-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Fatima Khan\nFather Name: Zahid Khan\nDate of Birth: 03-09-2002\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s25-id.png",
+     "phone": "img/s25-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "age_over",
+     "doc": "id"
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Ali Khan\nFather's Name: Arshad Khan\nDate of Birth: 09-06-2007\nMarks Obtained: 919 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s26-inter.png",
+     "phone": "img/s26-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Ali Khan\nSon/Daughter of: Arshad Khan\nDistrict: Lahore\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s26-domicile.png",
+     "phone": "img/s26-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Ali Khan\nFather/Guardian Name: Arshad Khan\nMonthly Family Income: Rs. 48,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s26-income.png",
+     "phone": "img/s26-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Ali Khan\nFather Name: Arshad Khan\nDate of Birth: 09-06-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s26-id.png",
+     "phone": "img/s26-id-phone.jpg"
+    }
+   ],
+   "truth": [
+    {
+     "kind": "domicile_outside",
+     "doc": "domicile"
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Saad Akhtar\nFather's Name: Imran Akhtar\nDate of Birth: 14-03-2007\nRoll No: 319240\nMarks Obtained: 982 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s27-matric.png",
+     "phone": "img/s27-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Saad Akhtar\nFather's Name: Imran Akhtar\nDate of Birth: 14-03-2007\nMarks Obtained: 887 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s27-inter.png",
+     "phone": "img/s27-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Saad Akhtar\nFather/Guardian Name: Imran Akhtar\nMonthly Family Income: Rs. 35,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s27-income.png",
+     "phone": "img/s27-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Saad Akhtar\nFather Name: Imran Akhtar\nDate of Birth: 14-03-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s27-id.png",
+     "phone": "img/s27-id-phone.jpg"
+    }
+   ],
+   "truth": []
+  },
+  {
+   "id": "s28",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Ali Butt\nFather's Name: Shahid Butt\nDate of Birth: 15-09-2007\nRoll No: 707102\nMarks Obtained: 847 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s28-matric.png",
+     "phone": "img/s28-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Ali Butt\nFather's Name: Shahid Butt\nDate of Birth: 15-09-2007\nMarks Obtained: 952 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s28-inter.png",
+     "phone": "img/s28-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Ali Butt\nSon/Daughter of: Shahid Butt\nDistrict: Gujranwala\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s28-domicile.png",
+     "phone": "img/s28-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Ali Butt\nFather/Guardian Name: Shahid Butt\nMonthly Family Income: Rs. 35,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s28-income.png",
+     "phone": "img/s28-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Ali Butt\nFather Name: Shahid Butt\nDate of Birth: 15-09-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s28-id.png",
+     "phone": "img/s28-id-phone.jpg"
+    }
+   ],
+   "truth": []
+  },
+  {
+   "id": "s29",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Noor Raza\nFather's Name: Tariq Raza\nDate of Birth: 02-04-2006\nMarks Obtained: 830 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s29-inter.png",
+     "phone": "img/s29-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Noor Raza\nSon/Daughter of: Tariq Raza\nDistrict: Karachi\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s29-domicile.png",
+     "phone": "img/s29-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Noor Raza\nFather/Guardian Name: Tariq Raza\nMonthly Family Income: Rs. 35,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s29-income.png",
+     "phone": "img/s29-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Noor Raza\nFather Name: Tariq Raza\nDate of Birth: 02-04-2006\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s29-id.png",
+     "phone": "img/s29-id-phone.jpg"
+    }
+   ],
+   "truth": []
+  },
+  {
+   "id": "s30",
+   "ad": "ad3",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Iqra Raza\nFather's Name: Zahid Rehman\nDate of Birth: 14-09-2007\nRoll No: 205242\nMarks Obtained: 933 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s30-matric.png",
+     "phone": "img/s30-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Iqra Raza\nFather's Name: Zahid Rehman\nDate of Birth: 14-09-2007\nMarks Obtained: 1003 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s30-inter.png",
+     "phone": "img/s30-inter-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Iqra Raza\nFather/Guardian Name: Zahid Rehman\nMonthly Family Income: Rs. 42,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s30-income.png",
+     "phone": "img/s30-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Iqra Raza\nFather Name: Zahid Rehman\nDate of Birth: 14-09-2007\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s30-id.png",
+     "phone": "img/s30-id-phone.jpg"
+    }
+   ],
+   "truth": []
+  },
+  {
+   "id": "s31",
+   "ad": "ad1",
+   "documents": [
+    {
+     "id": "matric",
+     "type": "matric",
+     "text": "SAMPLE BOARD OF SECONDARY EDUCATION\nSecondary School Certificate (Matric) 2022\nName: Danish Anwar\nFather's Name: Arshad Anwar\nDate of Birth: 19-10-2008\nRoll No: 939883\nMarks Obtained: 1033 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s31-matric.png",
+     "phone": "img/s31-matric-phone.jpg"
+    },
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Danish Anwar\nFather's Name: Arshad Anwar\nDate of Birth: 19-10-2008\nMarks Obtained: 1001 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s31-inter.png",
+     "phone": "img/s31-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Danish Anwar\nSon/Daughter of: Arshad Anwar\nDistrict: Lahore\nProvince: Punjab\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s31-domicile.png",
+     "phone": "img/s31-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Danish Anwar\nFather/Guardian Name: Arshad Anwar\nMonthly Family Income: Rs. 45,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s31-income.png",
+     "phone": "img/s31-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Danish Anwar\nFather Name: Arshad Anwar\nDate of Birth: 19-10-2008\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s31-id.png",
+     "phone": "img/s31-id-phone.jpg"
+    }
+   ],
+   "truth": []
+  },
+  {
+   "id": "s32",
+   "ad": "ad2",
+   "documents": [
+    {
+     "id": "inter",
+     "type": "inter",
+     "text": "SAMPLE BOARD OF INTERMEDIATE EDUCATION\nHigher Secondary School Certificate (Intermediate) 2024\nName of Candidate: Sana Akhtar\nFather's Name: Khalid Butt\nDate of Birth: 12-04-2006\nMarks Obtained: 873 / 1100\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s32-inter.png",
+     "phone": "img/s32-inter-phone.jpg"
+    },
+    {
+     "id": "domicile",
+     "type": "domicile",
+     "text": "SAMPLE DOMICILE CERTIFICATE\nName: Sana Akhtar\nSon/Daughter of: Khalid Butt\nDistrict: Hyderabad\nProvince: Sindh\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s32-domicile.png",
+     "phone": "img/s32-domicile-phone.jpg"
+    },
+    {
+     "id": "income",
+     "type": "income",
+     "text": "SAMPLE INCOME CERTIFICATE\nName of Applicant: Sana Akhtar\nFather/Guardian Name: Khalid Butt\nMonthly Family Income: Rs. 45,000\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s32-income.png",
+     "phone": "img/s32-income-phone.jpg"
+    },
+    {
+     "id": "id",
+     "type": "id",
+     "text": "SAMPLE IDENTITY CARD (fictional)\nName: Sana Akhtar\nFather Name: Khalid Butt\nDate of Birth: 12-04-2006\nIdentity No: XXXXX-XXXXXXX-X\nSAMPLE - NOT A REAL DOCUMENT",
+     "clean": "img/s32-id.png",
+     "phone": "img/s32-id-phone.jpg"
+    }
+   ],
+   "truth": []
+  }
+ ]
+}
