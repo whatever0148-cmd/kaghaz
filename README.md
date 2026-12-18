@@ -28,6 +28,8 @@ An optional model (any OpenAI-compatible API with your own key; Google's Gemini 
 
 The first phone run caught 39 of 40: Tesseract read the paper's border as a "|" before the income line, so the income wasn't found. Kaghaz said it couldn't read it rather than guessing, and the Reader now skips border marks at the start of a line. Because that fix was made after seeing this test set, treat the phone score as optimistic. Run it yourself with `npm run eval` (results in `eval/results.json`).
 
+**A first look at real ads:** we gave the Scout the eligibility lines of two real PEEF scholarship pages (Master and Bachelor level, as listed on iub.edu.pk on 18 December 2026). It found the Punjab domicile rule and the income limits (Rs 40,000 and Rs 30,000 a month) on both. Its first try read "60% marks in BA/BSc" as an intermediate rule, so degree minimums are now passed to the student to check, and a line that exempts some students from the income limit is shown with the income flag. Two pages are only a start.
+
 **What this does not show:** the documents follow a few clean layouts and the ads were written by us, so real certificates, handwriting and real ads will be harder. The next test is real public ads and real-looking (but fake) papers in more layouts.
 
 ## Privacy
@@ -40,7 +42,7 @@ The first phone run caught 39 of 40: Tesseract read the paper's border as a "|" 
 
 ```
 npm install        # only for the Tesseract evaluation
-npm test           # 10 tests of the agents
+npm test           # 12 tests of the agents
 npm run dataset    # rebuild the made-up test set
 npm run eval       # score it in text, scan and phone modes (a few minutes)
 python3 -m http.server 8080   # then open http://localhost:8080

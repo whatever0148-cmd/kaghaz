@@ -128,3 +128,31 @@ test("model explanation gets flags and steps only", async () => {
   assert.equal(r.text, "ok");
   assert.doesNotMatch(sent, /XXXXX|Identity No|Roll No/);
 });
+
+test("scout reads real PEEF-style lines, and a degree minimum is not taken as inter", () => {
+  const ad = [
+    "Punjab domicile",
+    "Secured at least 60% marks or a minimum CGPA 2.5 in BA/ BSc/ BCOM/ BS/ BBA etc. in annual examination held in last three years in Punjab.",
+    "Declared monthly income of parents (from all sources) is equal to or less than PKR. 40,000/-",
+    "Secured at least 60% marks in last degree final exams.",
+    "Monthly household income of families of the selected student is not more than Rs.30,000.",
+  ].join("\n");
+  const r = readAd(ad);
+  const kinds = r.rules.map((x) => x.kind);
+  assert.ok(kinds.includes("domicile"));
+  assert.ok(kinds.includes("minDegreePercent"));
+  assert.ok(!kinds.includes("minInterPercent"));
+  assert.equal(r.rules.find((x) => x.kind === "maxMonthlyIncome").value, 40000);
+  const res = runPipeline({ adText: ad, today: "2027-01-01", documents: [] });
+  assert.ok(res.flags.some((f) => f.kind === "check_yourself"));
+});
+
+test("an exemption line in the ad is shown with the flag it touches", () => {
+  const ad = "SAMPLE scholarship\nDeclared monthly income of parents (from all sources) is equal to or less than PKR. 40,000/-\nChildren of Government employees in BPS 1-4 are exempted from the condition of income, if salary is only source of income.";
+  const doc = "SAMPLE INCOME CERTIFICATE\nName of Applicant: Sara Khan\nMonthly Family Income: Rs. 45,000";
+  const r = runPipeline({ adText: ad, today: "2027-01-01", documents: [{ id: "doc1", text: doc }] });
+  const f = r.flags.find((x) => x.kind === "income_over");
+  assert.ok(f, "income flag kept");
+  assert.match(f.detail, /exempt/);
+  assert.equal(f.evidence.filter((e) => e.doc === "ad").length, 2);
+});

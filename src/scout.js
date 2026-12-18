@@ -40,7 +40,9 @@ export function readAd(text) {
     const pct = l.match(/(\d{2}(?:\.\d+)?)\s*%/);
     if (pct && /(marks|percent|%|score|grade|cgpa|aggregate)/.test(low)) {
       const v = Number(pct[1]);
-      if (/(matric|ssc|secondary school)/.test(low) && !/(inter|hssc|fsc)/.test(low)) add("minMatricPercent", v, i);
+      const inter = /\b(intermediate|inter|hssc|fsc|f\.sc|ics|i\.com|fa|f\.a)\b/.test(low);
+      if (/(matric|ssc|secondary school)/.test(low) && !inter) add("minMatricPercent", v, i);
+      else if (!inter && /\b(ba|bsc|b\.sc|bs|bba|bcom|b\.com|bachelor'?s?|graduation|degree|cgpa|semester)\b/.test(low)) add("minDegreePercent", v, i);
       else add("minInterPercent", v, i);
       placed = true;
     }

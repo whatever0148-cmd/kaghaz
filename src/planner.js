@@ -23,6 +23,7 @@ export function plan(flags, ad, today) {
         : `Ask the office that issued your ${docName(d).toLowerCase()} how to correct it, or ask the scholarship office whether they accept the difference. Do this first, because corrections take time.`;
     }
     if (["marks_below", "domicile_outside", "income_over", "age_over"].includes(f.kind)) text = "By the ad's own rule you may not be eligible. Ask the scholarship office before you spend money on attestation or fees.";
+    if (f.kind === "check_yourself") text = "Compare your degree marks with the ad's minimum yourself.";
     if (f.kind === "unread") text = "Add a clearer photo, flat and in daylight, or type the value yourself.";
     if (f.kind === "deadline") text = f.daysLeft < 0 ? "The last date has passed. Check whether the office has extended it." : `Plan to submit a few days before ${f.detail.replace("Last date: ", "").replace(".", "")}, in case of a queue or a document problem.`;
     if (text && !steps.some((s) => s.text === text)) steps.push({ text, severity: f.severity, flag: f.id });

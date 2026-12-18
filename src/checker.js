@@ -78,6 +78,10 @@ export function check(ad, docs, today) {
     if (p < r.value) flags.push({ id: `marks-${t}`, kind: "marks_below", severity: "high", title: `${label} marks are below the ad's minimum`, detail: `You have ${p}% and the ad asks for at least ${r.value}%.`, evidence: [adEv(r), ev(d, "marks")] });
   }
 
+  // Kaghaz reads matric and inter certificates only, so a degree rule is passed on for the student to check.
+  const deg = rule("minDegreePercent");
+  if (deg) flags.push({ id: "degree-check", kind: "check_yourself", severity: "low", title: "Check your degree marks yourself", detail: `The ad asks for at least ${deg.value}% in your degree. Kaghaz doesn't read degree transcripts yet.`, evidence: [adEv(deg)] });
+
   const dom = rule("domicile");
   const dd = byType("domicile");
   if (dom && dd) {
@@ -104,6 +108,18 @@ export function check(ad, docs, today) {
   if (dl) {
     const left = daysBetween(today, dl.value);
     flags.push({ id: "deadline", kind: "deadline", severity: left < 0 ? "high" : left <= 7 ? "medium" : "info", title: left < 0 ? "The last date has passed" : `${left} days left to apply`, detail: `Last date: ${dl.value}.`, daysLeft: left, evidence: [adEv(dl)] });
+  }
+
+  // An ad can exempt some students from a rule. Kaghaz can't tell whether the student is one of them,
+  // so the exemption line is shown with the flag instead of being dropped.
+  const topics = { income_over: /income/i, age_over: /\bage\b/i, marks_below: /marks|percent|%/i, domicile_outside: /domicile|province/i };
+  for (const u of ad.unread || []) {
+    if (!/(exempt|relax|waiv)/i.test(u.line)) continue;
+    for (const f of flags) {
+      if (!topics[f.kind] || !topics[f.kind].test(u.line)) continue;
+      f.detail += ` The ad also says some students are exempt: "${u.line}" Check whether that is you.`;
+      f.evidence.push({ doc: "ad", line: u.line, lineNo: u.lineNo });
+    }
   }
   return flags;
 }
