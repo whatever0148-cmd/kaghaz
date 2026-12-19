@@ -18,7 +18,9 @@ function showError(text) { $("error").textContent = text || ""; $("error").hidde
 async function ocr(blob) {
   if (!worker) {
     busy("Loading the photo reader (about 10 MB, once)…");
-    const { createWorker } = await import(TESSERACT);
+    // The ESM build exports Tesseract as its default export.
+    const mod = await import(TESSERACT);
+    const createWorker = mod.createWorker || mod.default?.createWorker;
     worker = await createWorker("eng");
   }
   const r = await worker.recognize(blob, {}, { text: true, blocks: true });
