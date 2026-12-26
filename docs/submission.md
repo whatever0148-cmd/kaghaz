@@ -14,9 +14,9 @@
 
 **Privacy:** No upload, no server, no database. ID numbers are masked before any agent sees them and their lines are never cropped. The key stays in the browser tab.
 
-**Third-party tools and data:** Tesseract.js (Apache-2.0) and its English data from jsDelivr; optional Gemini API; DejaVu fonts. All people, papers and ads in the demo and test set are made up and marked SAMPLE.
+**Third-party tools and data:** Tesseract.js (Apache-2.0) and its English data from jsDelivr; optional Gemini API; DejaVu fonts; background music generated in code. All people, papers and ads in the demo and test set are made up and marked SAMPLE.
 
-**AI disclosure:** An AI coding assistant wrote most of the code and tests, directed by Ahmed.
+**AI disclosure:** An AI coding assistant wrote most of the code and tests, directed by Ahmed. The demo video has captions and music, no voice-over, and shows no face.
 
 **Links:**
 - Live prototype: https://whatever0148-cmd.github.io/kaghaz/
