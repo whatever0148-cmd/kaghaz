@@ -25,6 +25,8 @@ export function plan(flags, ad, today) {
     if (["marks_below", "domicile_outside", "income_over", "age_over"].includes(f.kind)) text = "By the ad's own rule you may not be eligible. Ask the scholarship office before you spend money on attestation or fees.";
     if (f.kind === "check_yourself") text = "Compare your degree marks with the ad's minimum yourself.";
     if (f.kind === "unread") text = "Add a clearer photo, flat and in daylight, or type the value yourself.";
+    if (f.kind === "ad_unread") text = "Read the ad lines marked as not checked, and compare them with your papers yourself.";
+    if (f.kind === "no_deadline") text = "Find the last date and write it down before anything else.";
     if (f.kind === "deadline") text = f.daysLeft < 0 ? "The last date has passed. Check whether the office has extended it." : `Plan to submit a few days before ${f.detail.replace("Last date: ", "").replace(".", "")}, in case of a queue or a document problem.`;
     if (text && !steps.some((s) => s.text === text)) steps.push({ text, severity: f.severity, flag: f.id });
   }

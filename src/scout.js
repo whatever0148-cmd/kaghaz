@@ -1,13 +1,14 @@
 // Scout agent: turns a scholarship or admission ad into rules. Every rule keeps the ad line it
 // came from, so the Verifier can drop anything the ad doesn't say.
-import { ALL_PROVINCES, findDates, findLevels, findProvinces, monthlyIncome } from "./text.js";
+import { ALL_PROVINCES, findDates, findLevels, findProvinces, monthlyIncome, withoutBoards } from "./text.js";
 
 const LEVEL_RULE = { matric: "minMatricPercent", inter: "minInterPercent", degree: "minDegreePercent" };
 
 // --- last date ----------------------------------------------------------
 
 const EXTENDED = /\b(extended|extension|revised|new (?:last|closing|due) date)\b/i;
-const LAST_DATE = /\b(last (?:date|day)|deadline|clos(?:ing|es?|ed) (?:date|on)|due date|apply (?:online )?(?:by|before|till|until)|submit(?:ted)? (?:by|before|till|until)|on or before|(?:not|no) later than|latest by|(?:applications?|forms?)\b.{0,60}\b(?:by|before|till|until|up ?to))\b/i;
+const LAST_DATE = /\b(last (?:date|day)|deadline|clos(?:ing|es?|ed)\b|final (?:date|day)|cut-?off|(?:window|portal|registration|admissions?|appl(?:y|ications?))\b.{0,40}\b(?:end|open|till|until|to|from)s?|due date|apply (?:online )?(?:by|before|till|until)|(?:submit(?:ted)?|submission|reach(?:es)?|receiv(?:e|ed)|accept(?:ed)?|send|sent|post(?:ed)?|deposit(?:ed)?)\b.{0,50}\b(?:by|before|till|until|up ?to|ends?)|on or before|(?:not|no) later than|latest by|(?:appl(?:y|ications?)|forms?)\b.{0,80}\b(?:by|before|till|until|up ?to|ends?|invited))\b/i;
+const RANGE = /\b(window|open|from|between|start)\b/i;
 const OTHER_DATE = /\b(test|interview|result|merit list|announce|classes|commence|orientation|fee (?:deposit|submission|payment)|hard cop(?:y|ies)|as on|as of|born|issued|advertis)/i;
 
 function readDeadline(lines) {
@@ -25,7 +26,7 @@ function readDeadline(lines) {
     const score = (extended ? 4 : 0) + (/last (?:date|day)|deadline|clos/i.test(l) ? 2 : 1) - (OTHER_DATE.test(l) ? 2 : 0);
     // "extended from 10 January to 25 January": the later one holds
     const at = l.search(LAST_DATE);
-    const value = extended ? dates.map((d) => d.iso).sort().at(-1) : (dates.find((d) => line === l && d.index > at) || dates[0]).iso;
+    const value = extended || (RANGE.test(l) && dates.length === 2 && !OTHER_DATE.test(l)) ? dates.map((d) => d.iso).sort().at(-1) : (dates.find((d) => line === l && d.index > at) || dates[0]).iso;
     if (!best || score > best.score) best = { kind: "deadline", value, line, lineNo: i + 1, score };
   });
   if (!best) return null;
@@ -35,14 +36,17 @@ function readDeadline(lines) {
 
 // --- income -------------------------------------------------------------
 
-const INCOME = /\b(income|earn(?:s|ing|ings)?|salar(?:y|ies))\b/i;
-const AT_MOST = /(not (?:be )?(?:more|exceed|above|over|greater)|(?:do|does|must|should|shall|may) not (?:exceed|cross|be (?:more|above|over|higher))|no more|less than|lower than|up ?to|below|under|within|maxim|\bmax\b|ceiling|limit|\bcap\b|or less|or below|≤|<|threshold|not exceeding|exceeding .* not eligible)/i;
+const INCOME = /\b(incomes?|earn(?:s|ing|ings)?|salar(?:y|ies))\b/i;
+const AT_MOST = /(not (?:be )?(?:more|exceed|above|over|greater)|(?:do|does|must|should|shall|may) not (?:exceed|cross|be (?:more|above|over|higher))|no more|less than|lower than|up ?to|below|under|within|maxim|\bmax\b|ceiling|limit|\bcap(?:ped)?\b|or (?:less|below|lower|under)|(?:no|not) (?:higher|above|beyond|over)|(?:not|never) cross|beneath|at most|equal to or less|smaller than|≤|<|threshold|not exceeding|exceeding .* not eligible)/i;
 
 function readIncome(lines) {
   for (const [i, l] of lines.entries()) {
-    if (!INCOME.test(l) || !AT_MOST.test(l)) continue;
-    const value = monthlyIncome(l.slice(l.search(INCOME)), l) ?? monthlyIncome(l);
-    if (value) return { kind: "maxMonthlyIncome", value, line: l, lineNo: i + 1 };
+    if (!INCOME.test(l)) continue;
+    for (const [whole, line] of [[l, l], [`${l} ${lines[i + 1] ?? ""}`, `${l} / ${lines[i + 1]}`]]) {      // a wrapped line
+      if (!AT_MOST.test(whole)) continue;
+      const value = monthlyIncome(whole.slice(whole.search(INCOME)), whole) ?? monthlyIncome(whole);
+      if (value) return { kind: "maxMonthlyIncome", value, line, lineNo: i + 1 };
+    }
   }
   return null;
 }
@@ -120,16 +124,17 @@ function readAge(lines) {
 
 // --- domicile -----------------------------------------------------------
 
-const DOMICILE = /\b(domiciled?|permanent residents?|residents? of|bonafide|belong(?:s|ing)? to|hail(?:ing)? from)\b/i;
+const DOMICILE = /\b(domiciled?|permanent residents?|residents? of|bonafide|belong(?:s|ing)? to|hail(?:ing)? from|(?:students?|applicants?|candidates?|boys|girls|youth|those|families) (?:only )?(?:from|of|living in|residing in|based in)|only for|resid(?:e|ing) in|living in)\b/i;
 const ONLY_NOT = /\b(except|excluding|other than|excluded|not eligible|cannot apply|can not apply|barring)\b/i;
 const BULLET = /^(?:[-•*●▪·–o]\s|\(?[\divx]{1,4}[.)]\s)/i;
 
 function readDomicile(lines) {
-  for (const [i, l] of lines.entries()) {
+  for (const [i, whole] of lines.entries()) {
+    const l = withoutBoards(whole);
     if (!DOMICILE.test(l)) continue;
     let found = findProvinces(l.slice(l.search(DOMICILE)));
     if (!found.length) found = findProvinces(l);
-    let line = l;
+    let line = whole;
     if (!found.length && /[:]\s*$/.test(l)) {
       for (let k = i + 1; k < lines.length && findProvinces(lines[k]).length; k += 1) {
         found.push(...findProvinces(lines[k]));
@@ -189,6 +194,13 @@ export function readAd(text) {
   const rules = [...readMarks(lines), readIncome(lines), readAge(lines), readDomicile(lines), readDeadline(lines), readPapers(lines)].filter(Boolean);
   const placed = new Set(rules.flatMap((r) => [r.line, ...r.line.split(" / ")]));
   const unread = [];
-  lines.forEach((l, i) => { if (!placed.has(l) && /\d/.test(l) && /\b(marks|income|age|date|domicile)\b|%/i.test(l)) unread.push({ line: l, lineNo: i + 1 }); });
+  const have = new Set(rules.map((r) => r.kind));
+  // A line that names a topic no rule was made for is handed to the student instead of being dropped.
+  const topics = [["deadline", LAST_DATE], ["maxMonthlyIncome", INCOME], ["maxAge", AGE], ["domicile", DOMICILE]];
+  lines.forEach((l, i) => {
+    if (placed.has(l) || !l) return;
+    const numbers = /\d/.test(l) && /\b(marks|income|age|date|domicile)\b|%/i.test(l);
+    if (numbers || topics.some(([kind, re]) => !have.has(kind) && re.test(l))) unread.push({ line: l, lineNo: i + 1 });
+  });
   return { ok: true, title: lines.find((l) => l.length > 3) || "", rules, unread };
 }

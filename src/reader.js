@@ -36,7 +36,7 @@ const strip = (v) => v
 
 /** Cut a name out of what follows its label. */
 function nameFrom(raw) {
-  const v = strip(raw.replace(/^[\s:.\-–—=_|]+/, "").split(/\s{3,}|\t/)[0]).replace(/^(?:mr|mrs|ms|miss|master|syed\s(?=mr))\.?\s+/i, "")
+  const v = strip(raw.replace(/^[\s:.\-–—=_|]+/, "").split(/\s{3,}|\t/)[0]).replace(/^(?:mr|mrs|ms|mst|miss|master|syed\s(?=mr))\.?\s+/i, "")
     .split(/\s*(?:,|;|\(|\bresident\b|\br\/o\b|\bbearing\b|\bholding\b|\bholder of\b|\bhas\b|\bhave\b|\bis\b|\bwas\b|\bwhose\b|\bwho\b|\bborn\b|\bs\/o\b|\bd\/o\b|\bson of\b|\bdaughter of\b|\bappeared\b|\bpassed\b|\bcaste\b|\bhaving\b|\bworks?\b|\bworking\b|\bearns?\b|\bunder\b|\bof\b|\bcnic\b|\d|\s{3,})/i)[0].trim();
   return /^[\p{L}][\p{L}.'’`\- ]{1,60}$/u.test(v) ? v : "";
 }
@@ -62,7 +62,7 @@ function marksFrom(lines) {
     if (t && !total) total = { n: Number(t[1]) };
   }
   if (obtained && total) { const hit = share(obtained.n, total.n, obtained.l, obtained.no); if (hit) return hit; }
-  for (const [l, no] of about) {
+  for (const [l, no] of [...about, ...lines.map((l, i) => [l, i + 1])]) {
     const m = l.match(/(\d{2}(?:\.\d+)?)\s*(?:%|per\s?cent)/i) || l.match(/percentage\D{0,8}(\d{2}(?:\.\d+)?)/i);
     if (m) return { value: { percent: Number(m[1]) }, line: l, lineNo: no };
   }
@@ -88,7 +88,15 @@ export function readDocument(text, hint) {
     // A photo of a bordered paper often reads the border as "|" or "[" at the start of a line.
     const body = l.replace(/^[|\[\]{}!'"`.,:;_~\s]+/, "").replace(/[.…_]{3,}/g, " : ");
     const certify = body.match(/\b(?:certif(?:y|ied)|state[ds]?|verif(?:y|ied))\s+that\s+(.+)$/i);
-    if (certify) set("name", nameFrom(certify[1]), l, i + 1);
+    if (certify) {
+      // "certify that the monthly income of Mr. X" is about X
+      const who = certify[1].replace(/^(?:the\s+)?(?:total\s+|gross\s+|net\s+)?(?:(?:monthly|annual|yearly|family)\s+)*(?:income|salary|earnings?)\s+of\s+/i, "")
+        .replace(/^(?:the\s+)?(?:above[- ]named\s+)?(?:candidate|applicant|student|holder|person)(?:\s+named)?[\s,:]+/i, "");
+      set("name", nameFrom(who), l, i + 1);
+    }
+    // "Ali Raza S/O Muhammad Raza" with nothing in front
+    const plain = !certify && body.match(/^([^:\d]{3,60}?),?\s+(?:s\/o|d\/o|w\/o|(?:son|daughter|wife) of)\s/i);
+    if (plain && !LABELS.some(([, re]) => re.test(plain[1]))) set("name", nameFrom(plain[1]), l, i + 1);
     const hits = [];
     for (const [key, re] of LABELS) {
       for (const m of body.matchAll(new RegExp(re.source, "gi"))) {

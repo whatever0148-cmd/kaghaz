@@ -60,3 +60,10 @@ test("a father's own ID card is not compared as if it were the student's", () =>
   ] });
   assert.deepEqual(r.flags.filter((f) => f.kind.includes("mismatch")), []);
 });
+
+test("what the Scout could not place is shown, not dropped", () => {
+  const ad = "Sample scholarship for students\nFamily income should be modest, see the prospectus for the exact limit.\nMinimum 60% marks in FSc";
+  const r = runPipeline({ adText: ad, today: "2026-12-26", documents: [] });
+  assert.ok(r.flags.find((f) => f.kind === "ad_unread").evidence[0].line.startsWith("Family income"));
+  assert.ok(r.flags.some((f) => f.kind === "no_deadline"));
+});

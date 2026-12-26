@@ -125,13 +125,17 @@ export function check(ad, docs, today) {
   // An ad can exempt some students from a rule. Kaghaz can't tell whether the student is one of them,
   // so the exemption line is shown with the flag instead of being dropped.
   const topics = { income_over: /income/i, age_over: /\bage\b/i, marks_below: /marks|percent|%/i, domicile_outside: /domicile|province/i };
+  const left = [];
   for (const u of ad.unread || []) {
-    if (!/(exempt|relax|waiv)/i.test(u.line)) continue;
+    if (!/(exempt|relax|waiv)/i.test(u.line)) { left.push(u); continue; }
     for (const f of flags) {
       if (!topics[f.kind] || !topics[f.kind].test(u.line)) continue;
       f.detail += ` The ad also says some students are exempt: "${u.line}" Check whether that is you.`;
       f.evidence.push({ doc: "ad", line: u.line, lineNo: u.lineNo });
     }
   }
+  // Say what was not understood, so a missed rule never looks like a passed one.
+  if (left.length) flags.push({ id: "ad-unread", kind: "ad_unread", severity: "info", title: `Read ${left.length === 1 ? "this line" : `these ${left.length} lines`} of the ad yourself`, detail: "They look like rules, but Kaghaz could not check them against your papers.", evidence: left.slice(0, 6).map((u) => ({ doc: "ad", line: u.line, lineNo: u.lineNo })) });
+  if (!dl) flags.push({ id: "no-deadline", kind: "no_deadline", severity: "info", title: "No last date found in the ad", detail: "Look for it on the ad or the office's website before you plan.", evidence: ad.title ? [{ doc: "ad", line: ad.title }] : [] });
   return flags;
 }

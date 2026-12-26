@@ -74,7 +74,7 @@ function render(r) {
   const box = $("flags"); box.replaceChildren();
   for (const f of r.flags) {
     const card = el("div", undefined, `flag ${f.severity}`);
-    card.append(el("div", { high: "Can get you rejected", medium: "Check this", low: "Probably fine", info: "Note" }[f.severity], "sev"), el("h4", f.title), el("p", f.detail));
+    card.append(el("div", f.kind === "unread" ? "Couldn't read" : { high: "Can get you rejected", medium: "Check this", low: "Probably fine", info: "Note" }[f.severity], "sev"), el("h4", f.title), el("p", f.detail));
     const ev = el("div", undefined, "ev");
     for (const e of f.evidence) {
       const fig = el("figure");
