@@ -116,7 +116,7 @@ async function loadSample() {
 }
 
 function start() {
-  $("today").value = new Date().toISOString().slice(0, 10);
+  $("today").value = new Date().toLocaleDateString("en-CA");      // the visitor's own day, as YYYY-MM-DD
   const saved = JSON.parse(sessionStorage.getItem("kaghaz-settings") || "null");
   if (saved) { $("s-base").value = saved.baseUrl; $("s-model").value = saved.model; $("s-key").value = saved.apiKey; }
   for (const id of ["s-base", "s-model", "s-key"]) $(id).addEventListener("change", () => sessionStorage.setItem("kaghaz-settings", JSON.stringify(settings())));

@@ -65,9 +65,21 @@ export function check(ad, docs, today) {
     }
   }
 
-  compareField(docs, "name", "Your name", flags);
-  compareField(docs, "fatherName", "Father's name", flags);
-  compareField(docs, "dob", "Date of birth", flags);
+  // Ads often ask for the father's ID card or income certificate too. A paper in the father's name
+  // is his, so his name and birth date are not compared with the student's.
+  const sameName = (a, b) => ["same", "reading", "short"].includes(compareNames(a, b));
+  const fathers = docs.filter((d) => ["matric", "inter"].includes(d.type) && d.fields.fatherName).map((d) => d.fields.fatherName.value);
+  const students = docs.filter((d) => ["matric", "inter"].includes(d.type) && d.fields.name).map((d) => d.fields.name.value);
+  const mine = docs.filter((d) => {
+    const n = d.fields.name?.value;
+    return !(["id", "income"].includes(d.type) && n && fathers.some((f) => sameName(f, n)) && !students.some((s) => sameName(s, n)));
+  });
+  compareField(mine, "name", "Your name", flags);
+  compareField(mine, "fatherName", "Father's name", flags);
+  compareField(mine, "dob", "Date of birth", flags);
+  for (const d of docs) {
+    if (d.type === "unknown") flags.push({ id: `type-${d.id}`, kind: "unread", severity: "low", title: "Couldn't tell what one document is", detail: "Pick its type from the list next to the photo, or add a clearer photo.", evidence: d.lines.length ? [{ doc: d.id, docType: d.type, line: d.lines[0] }] : [] });
+  }
 
   for (const [k, t, label] of [["minInterPercent", "inter", "Intermediate"], ["minMatricPercent", "matric", "Matric"]]) {
     const r = rule(k);
@@ -97,7 +109,7 @@ export function check(ad, docs, today) {
   }
 
   const age = rule("maxAge");
-  const dobDoc = reference(docs, "dob");
+  const dobDoc = reference(mine, "dob");
   if (age && dobDoc) {
     const on = age.on || rule("deadline")?.value || today;
     const a = ageOn(dobDoc.fields.dob.value, on);

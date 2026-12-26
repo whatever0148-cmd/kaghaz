@@ -4,6 +4,13 @@
 
 const KINDS = ["deadline", "maxMonthlyIncome", "minInterPercent", "minMatricPercent", "maxAge", "domicile", "requiredDocs"];
 
+/** A model's rule is used only when its value has the form the Checker works with. */
+function validValue(kind, v) {
+  if (kind === "deadline") return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+  if (kind === "domicile" || kind === "requiredDocs") return Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === "string");
+  return typeof v === "number" && Number.isFinite(v) && v > 0;
+}
+
 async function chat(settings, messages, fetchFn) {
   const { baseUrl, apiKey, model } = settings || {};
   if (!baseUrl || !apiKey || !model) return { ok: false, reason: "Add an API address, key and model in Settings." };
@@ -13,10 +20,12 @@ async function chat(settings, messages, fetchFn) {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({ model, messages, temperature: 0 }),
+      signal: AbortSignal.timeout(60000),
     });
   } catch { return { ok: false, reason: "Could not reach the model." }; }
-  if (!res.ok) return { ok: false, reason: res.status === 401 || res.status === 403 ? "The model refused the key." : `The model answered with error ${res.status}.` };
-  const data = await res.json();
+  if (!res.ok) return { ok: false, reason: res.status === 401 || res.status === 403 ? "The model refused the key." : res.status === 429 ? "The model is busy or its free limit is used up. Try again in a minute." : `The model answered with error ${res.status}.` };
+  let data;
+  try { data = await res.json(); } catch { return { ok: false, reason: "The model's answer could not be read." }; }
   const text = data?.choices?.[0]?.message?.content;
   return typeof text === "string" ? { ok: true, text } : { ok: false, reason: "The model sent an empty answer." };
 }
@@ -43,6 +52,7 @@ ${adText}`;
   for (const x of Array.isArray(parsed?.rules) ? parsed.rules : []) {
     if (!KINDS.includes(x?.kind) || known.includes(x.kind)) continue;
     if (!lines.has(String(x.line || "").trim())) { rejected.push({ ...x, why: "line not in the ad" }); continue; }
+    if (!validValue(x.kind, x.value)) { rejected.push({ ...x, why: "value in the wrong form" }); continue; }
     rules.push({ kind: x.kind, value: x.value, line: String(x.line).trim(), byModel: true });
   }
   return { ok: true, rules, rejected };

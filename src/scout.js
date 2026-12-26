@@ -1,77 +1,194 @@
 // Scout agent: turns a scholarship or admission ad into rules. Every rule keeps the ad line it
 // came from, so the Verifier can drop anything the ad doesn't say.
-import { readDate, readAmount } from "./text.js";
+import { ALL_PROVINCES, findDates, findLevels, findProvinces, monthlyIncome } from "./text.js";
 
-const PROVINCES = ["punjab", "sindh", "khyber pakhtunkhwa", "kpk", "balochistan", "gilgit-baltistan", "gilgit baltistan", "azad jammu and kashmir", "ajk", "islamabad", "ict"];
-const DOC_WORDS = [
-  ["matric", /\b(matric|ssc|secondary school certificate)\b/i],
-  ["inter", /\b(intermediate|inter|hssc|fsc|f\.sc|ics|i\.com|fa)\b/i],
-  ["id", /\b(cnic|b-?form|identity card|id card|form-?b)\b/i],
-  ["domicile", /\bdomicile\b/i],
-  ["income", /\b(income certificate|salary slip|income proof|proof of income)\b/i],
-  ["photo", /\b(photograph|photo)s?\b/i],
-];
+const LEVEL_RULE = { matric: "minMatricPercent", inter: "minInterPercent", degree: "minDegreePercent" };
+
+// --- last date ----------------------------------------------------------
+
+const EXTENDED = /\b(extended|extension|revised|new (?:last|closing|due) date)\b/i;
+const LAST_DATE = /\b(last (?:date|day)|deadline|clos(?:ing|es?|ed) (?:date|on)|due date|apply (?:online )?(?:by|before|till|until)|submit(?:ted)? (?:by|before|till|until)|on or before|(?:not|no) later than|latest by|(?:applications?|forms?)\b.{0,60}\b(?:by|before|till|until|up ?to))\b/i;
+const OTHER_DATE = /\b(test|interview|result|merit list|announce|classes|commence|orientation|fee (?:deposit|submission|payment)|hard cop(?:y|ies)|as on|as of|born|issued|advertis)/i;
+
+function readDeadline(lines) {
+  let best = null;
+  lines.forEach((l, i) => {
+    if (!LAST_DATE.test(l) && !EXTENDED.test(l)) return;
+    let dates = findDates(l);
+    let line = l;
+    if (!dates.length && lines[i + 1]) {        // the date can stand on the next line
+      dates = findDates(lines[i + 1]);
+      line = `${l} / ${lines[i + 1]}`;
+    }
+    if (!dates.length) return;
+    const extended = EXTENDED.test(l);
+    const score = (extended ? 4 : 0) + (/last (?:date|day)|deadline|clos/i.test(l) ? 2 : 1) - (OTHER_DATE.test(l) ? 2 : 0);
+    // "extended from 10 January to 25 January": the later one holds
+    const at = l.search(LAST_DATE);
+    const value = extended ? dates.map((d) => d.iso).sort().at(-1) : (dates.find((d) => line === l && d.index > at) || dates[0]).iso;
+    if (!best || score > best.score) best = { kind: "deadline", value, line, lineNo: i + 1, score };
+  });
+  if (!best) return null;
+  const { score, ...rule } = best;
+  return rule;
+}
+
+// --- income -------------------------------------------------------------
+
+const INCOME = /\b(income|earn(?:s|ing|ings)?|salar(?:y|ies))\b/i;
+const AT_MOST = /(not (?:be )?(?:more|exceed|above|over|greater)|(?:do|does|must|should|shall|may) not (?:exceed|cross|be (?:more|above|over|higher))|no more|less than|lower than|up ?to|below|under|within|maxim|\bmax\b|ceiling|limit|\bcap\b|or less|or below|≤|<|threshold|not exceeding|exceeding .* not eligible)/i;
+
+function readIncome(lines) {
+  for (const [i, l] of lines.entries()) {
+    if (!INCOME.test(l) || !AT_MOST.test(l)) continue;
+    const value = monthlyIncome(l.slice(l.search(INCOME)), l) ?? monthlyIncome(l);
+    if (value) return { kind: "maxMonthlyIncome", value, line: l, lineNo: i + 1 };
+  }
+  return null;
+}
+
+// --- marks --------------------------------------------------------------
+
+const NOT_A_MINIMUM = /\b(tuition|fees?|cover(?:s|ed|age)?|waive[rd]?|discount|quotas?|seats?|reserved?|weight(?:age)?|attendance|entry test|admission test|aptitude|test|interview|concession|relax(?:ed|ation|able)?|stipend|maintain|continu|renew|retain|hostel|funded|reimburse|merit formula|aggregate formula|loan|repay|every semester|each semester)/i;
+
+/** Pair each percentage in a line with the school levels it is about. */
+function pairPercents(l) {
+  const percents = [...l.matchAll(/(\d{2}(?:\.\d+)?)(?:\s*%|\s*per\s?cent\b)/gi)].filter((m) => !/\d/.test(l[m.index - 1] || "")).map((m) => ({ value: Number(m[1]), index: m.index, end: m.index + m[0].length }));
+  const levels = findLevels(l);
+  if (!percents.length) return [];
+  // "60% in Matric and 70% in FSc" names the level after the number; "Matric 60%, FSc 70%" before it.
+  const after = !levels.length || percents[0].index < levels[0].index;
+  return percents.map((p, i) => {
+    const from = after ? p.end : i ? percents[i - 1].end : 0;
+    const to = after ? percents[i + 1]?.index ?? l.length : p.index;
+    const own = levels.filter((x) => x.index >= from && x.index < to).map((x) => x.level);
+    const around = l.slice(i ? percents[i - 1].end : 0, percents[i + 1]?.index ?? l.length);
+    return { value: p.value, levels: [...new Set(own)], around };
+  });
+}
+
+function readMarks(lines) {
+  const rules = [];
+  let loose = null;
+  for (const [i, l] of lines.entries()) {
+    if (/\b(weightage|merit (?:formula|calculation|will be)|quota)\b/i.test(l)) continue;
+    for (const p of l.split(/(?<=[^\d.][.;])\s+(?=[A-Z])/).flatMap(pairPercents)) {
+      if (NOT_A_MINIMUM.test(p.around)) continue;
+      for (const level of p.levels) {
+        const kind = LEVEL_RULE[level];
+        if (!rules.some((r) => r.kind === kind)) rules.push({ kind, value: p.value, line: l, lineNo: i + 1 });
+      }
+      if (!p.levels.length && !loose && /\b(marks|score|secured|obtained|academic|examination)\b/i.test(l)) loose = { kind: "minInterPercent", value: p.value, line: l, lineNo: i + 1 };
+    }
+  }
+  // "At least 60% marks in the last examination": for school leavers that is the intermediate one.
+  if (!rules.length && loose) rules.push(loose);
+  return rules;
+}
+
+// --- age ----------------------------------------------------------------
+
+const AGE = /\b(age|aged|ages|years old|years of age|(?:older|younger) than|years (?:or|and) (?:younger|older|below|under))\b/i;
+
+/** The largest whole age a line allows, or null when it only sets a minimum. */
+export function maxAgeIn(l) {
+  if (!AGE.test(l)) return null;
+  const n = (re) => { const m = l.match(re); return m ? Number(m[1]) : null; };
+  const range = l.match(/(\d{2})\s*(?:years?)?\s*(?:-|–|—|to|and)\s*(\d{2})\b(?!\s*[-/.]\s*\d)/i);
+  if (range && Number(range[2]) > Number(range[1]) && Number(range[2]) < 70) return Number(range[2]);
+  const most = n(/(?:not\s+(?:be\s+)?(?:more|older|over|above|greater|exceed(?:ing)?)(?:\s+than)?|no(?:t)?\s+(?:more|older)\s+than|exceed(?:ing)?|maximum(?:\s+age)?(?:\s+limit)?|max\.?(?:\s+age)?|up\s?to|upper age(?:\s+limit)?)\D{0,25}?(\d{2})\b/i);
+  if (most) return most;
+  const orLess = n(/(\d{2})\s*(?:years?)?(?:\s+of\s+age)?\s*(?:or|and|&)\s*(?:younger|below|under|less)/i);
+  if (orLess) return orLess;
+  const strict = n(/(?<!not\s)(?<!not be\s)\b(?:under|below|less than|younger than)\D{0,12}?(\d{2})\b/i);
+  if (strict) return strict - 1;
+  if (/\b(at least|minimum|not less than|above|over|older than|or (?:above|older|more))\b/i.test(l)) return null;
+  return n(/age limit\D{0,12}(\d{2})\b/i) ?? n(/(\d{2})\s*years/i);
+}
+
+function readAge(lines) {
+  for (const [i, l] of lines.entries()) {
+    const value = maxAgeIn(l);
+    if (!value) continue;
+    const rule = { kind: "maxAge", value, line: l, lineNo: i + 1 };
+    const on = findDates(l)[0];
+    if (on) rule.on = on.iso;
+    return rule;
+  }
+  return null;
+}
+
+// --- domicile -----------------------------------------------------------
+
+const DOMICILE = /\b(domiciled?|permanent residents?|residents? of|bonafide|belong(?:s|ing)? to|hail(?:ing)? from)\b/i;
+const ONLY_NOT = /\b(except|excluding|other than|excluded|not eligible|cannot apply|can not apply|barring)\b/i;
+const BULLET = /^(?:[-•*●▪·–o]\s|\(?[\divx]{1,4}[.)]\s)/i;
+
+function readDomicile(lines) {
+  for (const [i, l] of lines.entries()) {
+    if (!DOMICILE.test(l)) continue;
+    let found = findProvinces(l.slice(l.search(DOMICILE)));
+    if (!found.length) found = findProvinces(l);
+    let line = l;
+    if (!found.length && /[:]\s*$/.test(l)) {
+      for (let k = i + 1; k < lines.length && findProvinces(lines[k]).length; k += 1) {
+        found.push(...findProvinces(lines[k]));
+        line += ` / ${lines[k]}`;
+      }
+    }
+    if (!found.length) continue;
+    const value = ONLY_NOT.test(l) ? ALL_PROVINCES.filter((p) => !found.includes(p)) : [...new Set(found)];
+    return { kind: "domicile", value, line, lineNo: i + 1 };
+  }
+  return null;
+}
+
+// --- papers -------------------------------------------------------------
+
+const PAPERS_HEAD = /\b(required documents|documents? (?:required|needed|to (?:be )?(?:attach|submit|bring|upload))|(?:following|supporting|necessary) (?:documents|papers)|documents?\s*:|checklist|papers? (?:required|to attach))/i;
+const PAPERS_ASK = /\b(attach(?:ed)?|enclos(?:e|ed|ing)|along with|copies of|copy of|photocop(?:y|ies)|submit|bring|upload|provide|accompanied by|attested)\b/i;
+
+/** Which papers a line names. */
+function papersIn(l) {
+  const out = findLevels(l).map((x) => x.level).filter((x) => x !== "degree");
+  if (/\b(cnics?|nic|nicop|b[\s-]?form|form[\s-]?b|bay[\s-]?form|(?:national )?identity cards?|id cards?|smart card|child registration certificate)\b/i.test(l)) out.push("id");
+  if (/\bdomicile\b/i.test(l)) out.push("domicile");
+  if (/\b(income (?:certificate|proof|statement|affidavit|slip)|(?:salary|pay) (?:slips?|certificate)|(?:proof|certificate|affidavit|evidence|statement) of (?:\w+['’]?s? ){0,3}(?:monthly |annual )?income)\b/i.test(l)) out.push("income");
+  return out;
+}
+
+function readPapers(lines) {
+  const cited = [];
+  const papers = [];
+  let open = false;
+  lines.forEach((l, i) => {
+    if (!l) { if (open && papers.length) open = false; return; }
+    const head = PAPERS_HEAD.test(l);
+    if (head) open = true;
+    else if (open && !BULLET.test(l) && !papersIn(l).length) { open = false; return; }
+    if (!head && !open && !PAPERS_ASK.test(l)) return;
+    // "60% marks in Matric" or "Punjab domicile holders" is a rule, not a paper to attach
+    if (!open && !head && /%|per ?cent/i.test(l)) return;
+    const here = papersIn(l);
+    if (here.length) { papers.push(...here); cited.push([l, i + 1]); }
+  });
+  if (!papers.length) return null;
+  return { kind: "requiredDocs", value: [...new Set(papers)], line: cited.map(([l]) => l).join(" / "), lineNo: cited[0][1] };
+}
 
 /**
  * Read an ad.
  *
  * :param text: The ad's text, as typed, pasted or read from a photo.
  * :return: {ok, title, rules: [{kind, value, line, lineNo}], unread: [lines with numbers it could not place]}.
+ *   A rule spread over several lines joins them with " / ".
  */
 export function readAd(text) {
   if (typeof text !== "string" || text.trim().length < 20) return { ok: false, reason: "Paste the ad's text, or add a clear photo of it." };
   const lines = text.split(/\r?\n/).map((l) => l.trim());
-  const rules = [];
+  const rules = [...readMarks(lines), readIncome(lines), readAge(lines), readDomicile(lines), readDeadline(lines), readPapers(lines)].filter(Boolean);
+  const placed = new Set(rules.flatMap((r) => [r.line, ...r.line.split(" / ")]));
   const unread = [];
-  const add = (kind, value, i) => { if (!rules.some((r) => r.kind === kind)) rules.push({ kind, value, line: lines[i], lineNo: i + 1 }); };
-  const title = lines.find((l) => l.length > 3) || "";
-  lines.forEach((l, i) => {
-    if (!l) return;
-    const low = l.toLowerCase();
-    let placed = false;
-    if (/(last date|deadline|closing date|apply by|submit by|due date)/.test(low)) {
-      const d = readDate(l);
-      if (d) { add("deadline", d, i); placed = true; }
-    }
-    if (/(income|earning)/.test(low) && /(not (more|exceed)|less than|up to|upto|below|maximum|max|≤|<=|under)/.test(low)) {
-      const a = readAmount(l.slice(low.search(/rs|pkr|\d/)));
-      if (a) { add("maxMonthlyIncome", /annual|yearly|per year|a year/.test(low) ? Math.round(a / 12) : a, i); placed = true; }
-    }
-    const pct = l.match(/(\d{2}(?:\.\d+)?)\s*%/);
-    if (pct && /(marks|percent|%|score|grade|cgpa|aggregate)/.test(low)) {
-      const v = Number(pct[1]);
-      const inter = /\b(intermediate|inter|hssc|fsc|f\.sc|ics|i\.com|fa|f\.a)\b/.test(low);
-      if (/(matric|ssc|secondary school)/.test(low) && !inter) add("minMatricPercent", v, i);
-      else if (!inter && /\b(ba|bsc|b\.sc|bs|bba|bcom|b\.com|bachelor'?s?|graduation|degree|cgpa|semester)\b/.test(low)) add("minDegreePercent", v, i);
-      else add("minInterPercent", v, i);
-      placed = true;
-    }
-    if (/(age|aged|years old)/.test(low)) {
-      const a = l.match(/(?:not (?:more|older) than|maximum|max|under|below|up to|upto)\s*(?:of\s*)?(\d{2})/i) || l.match(/(\d{2})\s*years/i);
-      if (a) {
-        add("maxAge", Number(a[1]), i);
-        const on = readDate(l.replace(/^.*?\b(on|as of|as on)\b/i, ""));
-        if (on) rules.find((r) => r.kind === "maxAge").on = on;
-        placed = true;
-      }
-    }
-    if (/domicile/.test(low)) {
-      const found = PROVINCES.filter((p) => new RegExp(`\\b${p}\\b`, "i").test(l));
-      if (found.length) { add("domicile", [...new Set(found.map((p) => ({ kpk: "khyber pakhtunkhwa", ict: "islamabad", ajk: "azad jammu and kashmir", "gilgit baltistan": "gilgit-baltistan" }[p] || p)))], i); placed = true; }
-    }
-    if (/(required documents|documents required|attach|enclose|along with|copies of)/.test(low) || (rules.some((r) => r.kind === "docsHeader") && /^[-•*\d]/.test(l))) {
-      const docs = DOC_WORDS.filter(([, re]) => re.test(l)).map(([k]) => k);
-      if (docs.length) {
-        const prev = rules.find((r) => r.kind === "requiredDocs");
-        if (prev) { prev.value = [...new Set([...prev.value, ...docs])]; prev.line += " / " + l; }
-        else rules.push({ kind: "requiredDocs", value: docs, line: l, lineNo: i + 1 });
-        placed = true;
-      } else if (/(required documents|documents required)/.test(low)) {
-        rules.push({ kind: "docsHeader", value: true, line: l, lineNo: i + 1 });
-        placed = true;
-      }
-    }
-    if (!placed && /\d/.test(l) && /(marks|income|age|date|domicile|%)/i.test(l)) unread.push({ line: l, lineNo: i + 1 });
-  });
-  return { ok: true, title, rules: rules.filter((r) => r.kind !== "docsHeader"), unread };
+  lines.forEach((l, i) => { if (!placed.has(l) && /\d/.test(l) && /\b(marks|income|age|date|domicile)\b|%/i.test(l)) unread.push({ line: l, lineNo: i + 1 }); });
+  return { ok: true, title: lines.find((l) => l.length > 3) || "", rules, unread };
 }

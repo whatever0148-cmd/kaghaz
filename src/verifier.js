@@ -19,7 +19,7 @@ export function verify(flags, ad, docs) {
       if (why) break;
       if (e.doc === "ad") {
         const parts = String(e.line).split(" / ");
-        if (!parts.every((p) => adLines.has(p))) why = "The ad line it cites is not in the ad.";
+        if (!adLines.has(String(e.line)) && !parts.every((p) => adLines.has(p))) why = "The ad line it cites is not in the ad.";
       } else {
         const d = docs.find((x) => x.id === e.doc);
         if (!d) why = "It cites a document that was not given.";
