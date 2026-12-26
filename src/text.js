@@ -150,8 +150,8 @@ export function withoutBoards(s) {
   return String(s ?? "").replace(/\b(?:federal )?board of (?:intermediate|secondary)[^,\n]*?education\b/gi, " ").replace(/\bf?bise\b/gi, " ");
 }
 
-const INTER = /\b(intermediate|inter(?!-?\s?(?:provincial|national|view|board))|hssc|higher secondary(?: school)?(?: certificate)?|f\.?\s?sc|f\.?a\b(?!\w)|i\.?cs|i\.?com|a[\s-]?levels?|12th|class (?:12|xii)|twelve years|12 years)\b/i;
-const MATRIC = /\b(matric(?:ulation)?|ssc|secondary school(?: certificate)?|o[\s-]?levels?|10th|class (?:10|x))\b/i;
+const INTER = /\b(intermediate|inter(?!-?\s?(?:provincial|national|view|board))|h\.?s\.?s\.?c|h\.s\.c|higher secondary(?: school)?(?: certificate)?|f\.?\s?sc|f\.?a\b(?!\w)|i\.?cs|i\.?com|a[\s-]?levels?|12th|class (?:12|xii)|twelve years|12 years)\b/i;
+const MATRIC = /\b(matric(?:ulation)?|s\.?s\.?c|secondary school(?: certificate)?|o[\s-]?levels?|10th|class (?:10|x))\b/i;
 const DEGREE = /\b(b\.?a|b\.?sc|b\.?s|bba|b\.?com|b\.?ed|m\.?a|m\.?sc|m\.?s|m\.?phil|mba|bachelor'?s?|master'?s?|graduation|graduate degree|degree|14 years|16 years|sixteen years|fourteen years)\b/i;
 
 /**

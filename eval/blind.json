@@ -1,0 +1,842 @@
+{
+ "ads": [
+  {
+   "id": "ad01",
+   "text": "UNIVERSITY OF NORTHERN PLAINS, SARGODHA\nOffice of Financial Assistance\nNEED-CUM-MERIT SCHOLARSHIP, FALL 2026\nApplications are invited from students newly enrolled in BS programmes.\nEligibility:\n- At least 60% marks in Matriculation and 65% marks in Intermediate\n- Gross family income not exceeding Rs. 75,000 per month\n- Age must not be more than 24 years on the closing date\n- Domicile of Punjab\nBenefits: 100% tuition fee and Rs. 6,000 monthly stipend for books and transport.\n20% of the awards are reserved for female students.\nAttach attested copies of Matric and Intermediate result cards, CNIC, domicile and income certificate.\nLast date for submission of forms: 16 October 2026",
+   "expect": {
+    "deadline": "2026-10-16",
+    "maxMonthlyIncome": 75000,
+    "minMatricPercent": 60,
+    "minInterPercent": 65,
+    "maxAge": 24,
+    "domicile": [
+     "punjab"
+    ],
+    "requiredDocs": [
+     "domicile",
+     "id",
+     "income",
+     "inter",
+     "matric"
+    ]
+   }
+  },
+  {
+   "id": "ad02",
+   "text": "Mehran Education Endowment Fund (MEEF)\nGovernment of Sindh\n\nThe Fund announces scholarships for the academic year 2026-27 for students admitted to public sector universities on merit.\n\n1. The applicant must be a permanent resident of Sindh and hold a valid Sindh domicile.\n2. The annual income of parents / guardian should be less than Rs. 600,000.\n3. Minimum 70% marks in HSC (Part I & II).\n4. Self-finance students are not eligible.\n\nThe scholarship covers 100% of tuition charges and 50% of hostel charges.\nForms can be collected from the Financial Aid Office of the respective university.\nCompleted forms must reach the MEEF Secretariat by 30-11-2026.\nIncomplete forms shall not be entertained.",
+   "expect": {
+    "deadline": "2026-11-30",
+    "maxMonthlyIncome": 50000,
+    "minInterPercent": 70,
+    "domicile": [
+     "sindh"
+    ]
+   }
+  },
+  {
+   "id": "ad03",
+   "text": "Zarghoon Foundation | Undergraduate Awards 2027\nWho can apply? Young people from Balochistan and Gilgit-Baltistan who have finished FSc, FA, ICS or an equivalent qualification.\nYou should be under 22 when applications close.\nYou need 55 percent or above in your intermediate result.\nHousehold earnings must be below Rs 45,000 a month.\nWhat you get: 90% fee waiver in the first year, a laptop, and mentoring.\nHow we select: written test 60%, interview 40%.\nUpload scanned copies of your B-Form or CNIC, your domicile certificate and your Intermediate marks sheet.\nThe portal closes at 11:59 pm on January 20, 2027.",
+   "expect": {
+    "deadline": "2027-01-20",
+    "maxMonthlyIncome": 45000,
+    "minInterPercent": 55,
+    "maxAge": 21,
+    "domicile": [
+     "balochistan",
+     "gilgit-baltistan"
+    ],
+    "requiredDocs": [
+     "domicile",
+     "id",
+     "inter"
+    ]
+   }
+  },
+  {
+   "id": "ad04",
+   "text": "ADMISSIONS OPEN - MS / MPhil PROGRAMMES SPRING 2027\nMargalla Institute of Applied Sciences, Islamabad\nProgrammes: MS Data Science, MS Electrical Engineering, MPhil Physics\nAdmission criteria:\n* 16 years of education in the relevant discipline with minimum 60% marks in BS / BSc (Hons)\n* GAT General or departmental test with at least 50% score\n* Final merit: Degree 50%, Test 30%, Interview 20%\nCandidates from all over Pakistan may apply.\nAdmission processing fee: Rs. 2,500 (non-refundable)\nOnline applications open: 01-12-2026\nLast date to apply: 15-01-2027\nTest date: 23-01-2027",
+   "expect": {
+    "deadline": "2027-01-15",
+    "minDegreePercent": 60
+   }
+  },
+  {
+   "id": "ad05",
+   "text": "KHYBER HIGHER LEARNING ENDOWMENT FUND\nDATE EXTENDED\nIn continuation of our earlier advertisement, the closing date for the submission of applications for the Bright Minds Scholarship has been extended from 10 September 2026 to 25 September 2026.\nAll other terms remain the same, i.e.\n(i) Domicile holder of Khyber Pakhtunkhwa including the newly merged districts\n(ii) Not less than 75% marks in SSC and not less than 70% marks in HSSC\n(iii) Parents' combined income up to Rs. 60,000 per month\n(iv) Maximum age 23 years\nA quota of 10% is fixed for orphans and 2% for differently abled students.\nThose who have already applied need not apply again.",
+   "expect": {
+    "deadline": "2026-09-25",
+    "maxMonthlyIncome": 60000,
+    "minMatricPercent": 75,
+    "minInterPercent": 70,
+    "maxAge": 23,
+    "domicile": [
+     "khyber pakhtunkhwa"
+    ]
+   }
+  },
+  {
+   "id": "ad06",
+   "text": "Indus Cement Limited\nCSR Scholarship Programme for Local Communities\n\nWe are pleased to offer 40 scholarships to deserving students for a three-year Diploma of Associate Engineer.\nApplicants should have passed Matric (Science) with a minimum of 50% marks.\nThe age bracket is 15 to 20 years.\nTotal income of the family from all sources should not exceed Rs. 5 lakh per annum.\nApplicants must belong to Sindh or Balochistan.\nSelected students will receive full fee, uniform and Rs. 8,000 per month as pocket money.\nSend your application with a copy of the matric certificate, B-Form/CNIC and proof of income to our HR Department.\nApplications received after 5th August 2026 will not be considered.",
+   "expect": {
+    "deadline": "2026-08-05",
+    "maxMonthlyIncome": 41667,
+    "minMatricPercent": 50,
+    "maxAge": 20,
+    "domicile": [
+     "balochistan",
+     "sindh"
+    ],
+    "requiredDocs": [
+     "id",
+     "income",
+     "matric"
+    ]
+   }
+  },
+  {
+   "id": "ad07",
+   "text": "NOTICE\nROSHAN KAL TRUST - INTEREST FREE STUDY LOANS & GRANTS\nStudents of any province or region of Pakistan can apply.\nConditions\na) Admission secured in a recognised (HEC / PEC / PMDC) university\nb) Minimum 60 % in the last examination i.e. Intermediate / A-Level\nc) Family of six or more members with monthly income of not more than Rs. 80,000\nd) No other scholarship being availed\nThe Trust pays up to 75% of semester fee directly to the university.\nDocuments: CNIC of student, CNIC of father, HSSC detailed marks certificate, salary slip or income certificate.\nClosing date: Friday, 13 November 2026",
+   "expect": {
+    "deadline": "2026-11-13",
+    "maxMonthlyIncome": 80000,
+    "minInterPercent": 60,
+    "requiredDocs": [
+     "id",
+     "income",
+     "inter"
+    ]
+   }
+  },
+  {
+   "id": "ad08",
+   "text": "Fellowship Programme for Master's Studies 2026\nOffered by Saffron Textiles (Pvt) Ltd\nEligibility | Bachelor's degree (16 years) with 70% or higher marks\nAge limit | 28 years maximum as on 01.07.2026\nDomicile | Punjab, Khyber Pakhtunkhwa, Islamabad Capital Territory\nIncome ceiling | Rs. 1.2 lakh per month\nSeats | 15 (30% for women)\nCoverage | 100% tuition, Rs. 25,000 monthly living allowance\nBond | Two years of service with the company\nDeadline | 31.07.2026",
+   "expect": {
+    "deadline": "2026-07-31",
+    "maxMonthlyIncome": 120000,
+    "minDegreePercent": 70,
+    "maxAge": 28,
+    "domicile": [
+     "islamabad",
+     "khyber pakhtunkhwa",
+     "punjab"
+    ]
+   }
+  },
+  {
+   "id": "ad09",
+   "text": "GOVERNMENT OF AZAD JAMMU AND KASHMIR\nKASHMIR TALENT SUPPORT FUND, MUZAFFARABAD\nApplications on prescribed proforma are invited from bonafide State Subjects holding AJK domicile for award of merit scholarship at Intermediate level.\nThe candidate must have secured 80% or more marks in the Secondary School Certificate Annual Examination 2026.\nThe candidate must be a regular student of a government college.\nCandidates whose parents earn more than Rs. 50,000 per month are not eligible.\nFollowing documents must be attached:\n1. SSC result card\n2. Form-B\n3. Domicile / State Subject Certificate\n4. Income certificate issued by the Tehsildar\nForms must be submitted on or before 18th September, 2026 through the head of institution.",
+   "expect": {
+    "deadline": "2026-09-18",
+    "maxMonthlyIncome": 50000,
+    "minMatricPercent": 80,
+    "domicile": [
+     "azad jammu and kashmir"
+    ],
+    "requiredDocs": [
+     "domicile",
+     "id",
+     "income",
+     "matric"
+    ]
+   }
+  },
+  {
+   "id": "ad10",
+   "text": "Want to study AI? Apply for the Nayab Tech Bursary!\nWe fund BS Computer Science, BS AI and BS Software Engineering students.\nOpen to all Pakistani nationals, no domicile restriction.\nYou qualify if you scored 65% in FSc Pre-Engineering or ICS and if your age is not over 21.\nThere is no income limit, but students who need support will be preferred.\nEach bursary pays 60% of tuition in year one, 40% in year two and 25% in years three and four.\nStudents must keep a CGPA of 3.0 to continue.\nApply online before midnight on 28 Feb 2027.",
+   "expect": {
+    "deadline": "2027-02-28",
+    "minInterPercent": 65,
+    "maxAge": 21
+   }
+  },
+  {
+   "id": "ad11",
+   "text": "BALOCHISTAN YOUTH EDUCATION ENDOWMENT FUND\nPublic Notice for Scholarships 2026\nApplications are invited from the students having local / domicile certificate of any district of Balochistan.\nCategory A: BS students of public universities\nRequirements for Category A:\n- Matric: 50% marks\n- FA / FSc: 50% marks\n- Father's income: maximum Rs. 40,000 per month\n- Maximum age: 25 years\nDistribution of seats: 70% on merit within districts, 25% need based, 5% minorities.\nApplications complete in all respects should reach the office by 2nd October 2026.\nLate applications will be rejected.",
+   "expect": {
+    "deadline": "2026-10-02",
+    "maxMonthlyIncome": 40000,
+    "minMatricPercent": 50,
+    "minInterPercent": 50,
+    "maxAge": 25,
+    "domicile": [
+     "balochistan"
+    ]
+   }
+  },
+  {
+   "id": "ad12",
+   "text": "Chenab Valley University, Gujrat\nPhD ADMISSIONS 2027 (Self-Support)\nEligibility\nMPhil / MS degree in the relevant field with at least 65% marks or CGPA 3.00 out of 4.00\nValid GRE / HAT score of 60% or above\nApplicants over 40 years of age are not eligible.\nSelection weightage is 40% academic record, 40% test and 20% interview.\nIn-service teachers of public institutions will get a 25% rebate in tuition fee.\nRequired documents: degrees and transcripts, CNIC, two reference letters.\nSchedule\nApplications start from 04 January 2027\nApplications close on 12 February 2027\nInterviews: 22 and 23 February 2027",
+   "expect": {
+    "deadline": "2027-02-12",
+    "minDegreePercent": 65,
+    "maxAge": 40,
+    "requiredDocs": [
+     "id"
+    ]
+   }
+  },
+  {
+   "id": "ad13",
+   "text": "SCHOLARSHIPS FOR CHILDREN OF FARMERS\nHarvest Pakistan Foundation, Multan\nThe Foundation will support 200 students of agriculture and veterinary sciences.\nStudents from all provinces and areas except Punjab can apply under this phase.\nThey must have obtained at least 60% marks in the Intermediate (Pre-Medical) examination.\nThe family may own no more than 12.5 acres and its yearly income may not be more than Rs. 720,000.\nThe award meets 80% of the university dues; the remaining 20% is to be borne by the student.\nThe family should have at least two school-going children.\nApplications may be sent by post or email so as to reach us not later than 21 December 2026.",
+   "expect": {
+    "deadline": "2026-12-21",
+    "maxMonthlyIncome": 60000,
+    "minInterPercent": 60,
+    "domicile": [
+     "azad jammu and kashmir",
+     "balochistan",
+     "gilgit-baltistan",
+     "islamabad",
+     "khyber pakhtunkhwa",
+     "sindh"
+    ]
+   }
+  },
+  {
+   "id": "ad14",
+   "text": "ISLAMABAD CAPITAL TERRITORY SCHOLARSHIP BOARD\nPre-Matric & Post-Matric Awards\nPost-Matric Award (Class XI)\nEligibility criteria are as under:\ni. Resident of Islamabad with ICT domicile\nii. Matric marks 85% and above\niii. Family income not exceeding Rs. 65,000/- per month\niv. Age less than 18 years\nAward: Rs. 5,000/- per month for 24 months\nTest carries 50% weight and matric marks carry 50% weight.\nApplicants shall upload their matric result card, B-Form and ICT domicile.\nLast date: 24/09/2026",
+   "expect": {
+    "deadline": "2026-09-24",
+    "maxMonthlyIncome": 65000,
+    "minMatricPercent": 85,
+    "maxAge": 17,
+    "domicile": [
+     "islamabad"
+    ],
+    "requiredDocs": [
+     "domicile",
+     "id",
+     "matric"
+    ]
+   }
+  },
+  {
+   "id": "ad15",
+   "text": "The Gilgit Education Society invites applications for its Mountain Scholars Programme.\nThe programme is meant for girls from Gilgit-Baltistan who have been admitted to a medical, dental or nursing college.\nApplicants must have scored a minimum of 70% in Matric and a minimum of 75% in FSc Pre-Medical.\nThe minimum age is 17 years and the maximum age is 22 years.\nPriority goes to families with three or more daughters in education.\nMonthly household income should be Rs. 70,000 or less.\nEach scholar receives 100% of tuition fee, 50% of boarding cost and one return air ticket each year.\nPlease apply through the Society's website by 9 October 2026.\nShortlisted candidates will be called for interview in the week of 19 October 2026.",
+   "expect": {
+    "deadline": "2026-10-09",
+    "maxMonthlyIncome": 70000,
+    "minMatricPercent": 70,
+    "minInterPercent": 75,
+    "maxAge": 22,
+    "domicile": [
+     "gilgit-baltistan"
+    ]
+   }
+  },
+  {
+   "id": "ad16",
+   "text": "SUTLEJ BANK LIMITED\nGraduate Trainee Scheme 2026\nAre you a fresh graduate looking for a career in banking?\nWe are looking for candidates who meet the following criteria:\n> Bachelor's or Master's degree from an HEC recognised university with minimum 60% marks\n> Not older than 26 years as of 31 August 2026\n> Willing to serve anywhere in Pakistan\nWomen, persons with disabilities and minorities are encouraged to apply.\nTest composition: English 30%, Quantitative 40%, General Knowledge 30%.\nApply online latest by 14 August 2026. Only shortlisted candidates shall be contacted.",
+   "expect": {
+    "deadline": "2026-08-14",
+    "minDegreePercent": 60,
+    "maxAge": 26
+   }
+  },
+  {
+   "id": "ad17",
+   "text": "PUNJAB SKILLED WORKERS' CHILDREN WELFARE FUND\nTalent Scholarships for the Children of Industrial Workers\nEligible: sons and daughters of registered workers of factories located in Punjab\nEducational requirement: 60% marks in the previous examination, Matric for Intermediate students\nPay of the worker: up to Rs. 42,000 per month\nRates of scholarship\nIntermediate level - Rs. 3,000 p.m. plus fee\nPapers to be annexed\n(1) worker's CNIC and EOBI card\n(2) attested Matric marks sheet\n(3) wage certificate showing monthly income\nClosing date for receipt of applications is 27 November 2026.",
+   "expect": {
+    "deadline": "2026-11-27",
+    "maxMonthlyIncome": 42000,
+    "minMatricPercent": 60,
+    "requiredDocs": [
+     "id",
+     "income",
+     "matric"
+    ]
+   }
+  },
+  {
+   "id": "ad18",
+   "text": "KARAKORAM INSTITUTE OF ENGINEERING & TECHNOLOGY\nBS Engineering Admissions - Entry 2026\nMinimum requirements for admission are 60% marks in Matric, 60% marks in HSSC (Pre-Engineering) and 33% marks in the entry test.\nAggregate: Matric 10%, HSSC 40%, Entry test 50%\nSeats: Open merit 82%, KP merged districts 8%, Gilgit-Baltistan 5%, Overseas 5%\nCandidates of all regions are eligible on open merit.\nApplicants awaiting HSSC Part-II result can apply on the basis of Part-I.\nEntry test: Sunday, 19 July 2026\nOnline registration deadline: Monday, 6 July 2026\nTuition fee is Rs. 98,000 per semester. A 50% concession is given to siblings.",
+   "expect": {
+    "deadline": "2026-07-06",
+    "minMatricPercent": 60,
+    "minInterPercent": 60
+   }
+  },
+  {
+   "id": "ad19",
+   "text": "Al-Barkat Welfare Trust, Karachi\nZakat-based Education Support, Session 2026-27\nMuslim students of Sindh who are eligible for Zakat may submit their applications.\nOnly those students whose household income is under Rs. 35,000 per month will be considered.\nAt least 50% marks are needed in the Intermediate examination.\nThe Trust pays 100% of the fee for orphans and 70% for others.\nBring the originals and photocopies of these: domicile, CNIC, father's income certificate, Intermediate marksheet.\nOffice timing is 10 am to 4 pm, Monday to Friday.\nThe final date is 11 September 2026.",
+   "expect": {
+    "deadline": "2026-09-11",
+    "maxMonthlyIncome": 35000,
+    "minInterPercent": 50,
+    "domicile": [
+     "sindh"
+    ],
+    "requiredDocs": [
+     "domicile",
+     "id",
+     "income",
+     "inter"
+    ]
+   }
+  },
+  {
+   "id": "ad20",
+   "text": "SCHOLARSHIP OPPORTUNITY FOR BS STUDENTS (3rd SEMESTER ONWARDS)\nFunded by: Overseas Alumni Association of Ravi University\nNumber of awards: 25\nValue: Rs. 60,000 per semester\nRequirements:\n - Income of family per annum: Rs. 9 lakh or below\n - No disciplinary action against the student\n - CGPA 2.80 or above\nDomicile: no bar\nSubmit the form with CNIC copy and income affidavit to Room 14, Admin Block.\nDeadline: 3 April 2026 (4:00 pm)",
+   "expect": {
+    "deadline": "2026-04-03",
+    "maxMonthlyIncome": 75000,
+    "requiredDocs": [
+     "id",
+     "income"
+    ]
+   }
+  },
+  {
+   "id": "ad21",
+   "text": "KP TECHNICAL TRAINING FUND\nFree six-month courses in Solar Installation, CNC Machining and Mobile Repair\nWho should apply:\n* Male and female residents of Khyber Pakhtunkhwa\n* Age between 18 and 35 years\n* Matric pass with at least 45% marks\n* Unemployed, with family income less than Rs. 37,000 per month\nTrainees attending at least 85% of classes will get Rs. 4,000 per month.\n30% of seats are for women.\nForms along with copies of CNIC, domicile and matric certificate should be submitted at the nearest centre.\nRegistration ends on 17-08-2026. Classes begin on 01-09-2026.",
+   "expect": {
+    "deadline": "2026-08-17",
+    "maxMonthlyIncome": 37000,
+    "minMatricPercent": 45,
+    "maxAge": 35,
+    "domicile": [
+     "khyber pakhtunkhwa"
+    ],
+    "requiredDocs": [
+     "domicile",
+     "id",
+     "matric"
+    ]
+   }
+  },
+  {
+   "id": "ad22",
+   "text": "CORRIGENDUM\nReference advertisement for the Quaid Memorial Scholarship published on 5 May 2026.\nThe last date, previously notified as 29 May 2026, may now be read as 19 June 2026.\nThe upper age limit may be read as 27 years instead of 25 years.\nThe rest of the advertisement is unchanged and is reproduced below for convenience:\nBachelor's degree holders with 65% marks can apply for Master's level funding.\nDomicile: Sindh, Balochistan or Azad Jammu & Kashmir.\nParental income: not above Rs. 90,000 monthly.\nFunding: 100% fee for the first year and 80% for the second year.",
+   "expect": {
+    "deadline": "2026-06-19",
+    "maxMonthlyIncome": 90000,
+    "minDegreePercent": 65,
+    "maxAge": 27,
+    "domicile": [
+     "azad jammu and kashmir",
+     "balochistan",
+     "sindh"
+    ]
+   }
+  },
+  {
+   "id": "ad23",
+   "text": "Noor Pharma Scholarship for Pharmacy Students\nQ: Who is it for?\nA: Pharm-D students in first year at any public university in Pakistan.\nQ: Are there marks requirements?\nA: Yes. 70% in intermediate and 65% in matric.\nQ: Is there an income limit?\nA: Yes, your family should not be earning more than Rs. 1 lakh a month.\nQ: Is there an age limit?\nA: No.\nQ: How much is it worth?\nA: It covers half of your tuition fee (50%) for five years.\nQ: When does it close?\nA: Applications close on 30 October 2026, and results come out on 15 December 2026.",
+   "expect": {
+    "deadline": "2026-10-30",
+    "maxMonthlyIncome": 100000,
+    "minMatricPercent": 65,
+    "minInterPercent": 70
+   }
+  },
+  {
+   "id": "ad24",
+   "text": "BOARD OF INTERMEDIATE EDUCATION, POTOHAR REGION\nMerit Scholarships on the Result of HSSC Annual 2026\nAll candidates who passed HSSC from this Board with 85% marks or more are asked to submit scholarship claims.\nClaims are to be made through the head of the institution last attended.\nThe following shall accompany each claim:\n HSSC result card\n SSC result card\n CNIC / B-Form\n bank account details\nTotal scholarships: 300 (Science 50%, Humanities 30%, Commerce 20%)\nCut-off date for claims: 07 December 2026",
+   "expect": {
+    "deadline": "2026-12-07",
+    "minInterPercent": 85,
+    "requiredDocs": [
+     "id",
+     "inter",
+     "matric"
+    ]
+   }
+  },
+  {
+   "id": "ad25",
+   "text": "\"ILM SAB KE LIYE\" SCHOLARSHIP\nBy the Punjab-Sindh Traders' Association\nUp to 120 awards of Rs. 50,000 each for undergraduate study in 2026/27.\nTo be considered, a student should:\n- hold the domicile of either Punjab or Sindh;\n- have 60% marks in both Matric and Intermediate;\n- be 23 years of age or younger;\n- come from a family of at least five persons living on Rs. 55,000 or less per month.\nSelection: 70% need, 30% merit.\nApplications by hand will not be accepted. Courier them so they arrive by Tuesday 8 September 2026.",
+   "expect": {
+    "deadline": "2026-09-08",
+    "maxMonthlyIncome": 55000,
+    "minMatricPercent": 60,
+    "minInterPercent": 60,
+    "maxAge": 23,
+    "domicile": [
+     "punjab",
+     "sindh"
+    ]
+   }
+  },
+  {
+   "id": "ad26",
+   "text": "Federal Women in Science Grant 2027\nGrants of Rs. 300,000 are available to women enrolled in MS or MPhil science programmes.\n1) Citizenship: Pakistani or AJK national, any domicile\n2) Academic: BS degree with no less than 75% marks\n3) Age: must not have crossed 30 years on the last date\n4) Income: annual family income of Rs. 1,500,000 or less\n5) Employment: full-time employees cannot apply\nEvaluation: research proposal 60%, academics 25%, interview 15%\nSubmission window: 1 February 2027 to 15 March 2027\nAttach: BS transcript, CNIC, income certificate, research proposal of four pages.",
+   "expect": {
+    "deadline": "2027-03-15",
+    "maxMonthlyIncome": 125000,
+    "minDegreePercent": 75,
+    "maxAge": 30,
+    "requiredDocs": [
+     "id",
+     "income"
+    ]
+   }
+  },
+  {
+   "id": "ad27",
+   "text": "Hingol Coal & Power Company\nAnnual Community Scholarship\nFor students residing in Thar, Badin and Umerkot districts and having Sindh domicile\nLevel        Marks needed      Monthly amount\nIntermediate 55% in Matric     Rs. 4,000\nFamily income limit: Rs. 480,000 yearly\nAge limit: up to 19 years\nSeats: 60, of which 50% are for girls\nAttachments needed: Matric mark sheet, B-Form, Sindh domicile, income certificate from Mukhtiarkar\nHow to apply: drop the form at the Community Office, Islamkot\nLast day: 22 Sep 2026",
+   "expect": {
+    "deadline": "2026-09-22",
+    "maxMonthlyIncome": 40000,
+    "minMatricPercent": 55,
+    "maxAge": 19,
+    "domicile": [
+     "sindh"
+    ],
+    "requiredDocs": [
+     "domicile",
+     "id",
+     "income",
+     "matric"
+    ]
+   }
+  },
+  {
+   "id": "ad28",
+   "text": "CADET COLLEGE SHAHPUR\nADMISSION TO 1st YEAR (PRE-ENGINEERING / PRE-MEDICAL / ICS)\nEligibility: boys with minimum 75% marks in Matric or in 9th class if the Matric result is awaited\nAge: should be under 18 years on 1st August 2026\nNationality: Pakistani, all provinces, AJK and GB\nWritten test in English, Mathematics and Physics; pass marks 50%.\nMerit scholarships: 100% for top 3 positions, 50% for the next 7 positions.\nThe prospectus with form costs Rs. 3,000.\nForms must be deposited by June 26, 2026.",
+   "expect": {
+    "deadline": "2026-06-26",
+    "minMatricPercent": 75,
+    "maxAge": 17
+   }
+  },
+  {
+   "id": "ad29",
+   "text": "Subject: Announcement of Ehsaan Merit Bursary for Teachers' Children\nIt is notified for information of all concerned that the Teachers' Benevolent Fund, Lahore will award bursaries to the children of serving and retired school teachers of Punjab, Islamabad and AJK.\nThe child must be domiciled in one of these three areas.\nThe child must have secured 70% marks in the Intermediate examination of 2026.\nMonthly salary or pension of the teacher shall not be higher than Rs. 85,000.\nTwo bursaries at most will be given to one family.\nApplications routed through the District Education Officer must be received by 23rd October 2026.\nA fee concession of 30% at partner universities is also available to winners.",
+   "expect": {
+    "deadline": "2026-10-23",
+    "maxMonthlyIncome": 85000,
+    "minInterPercent": 70,
+    "domicile": [
+     "azad jammu and kashmir",
+     "islamabad",
+     "punjab"
+    ]
+   }
+  },
+  {
+   "id": "ad30",
+   "text": "Overseas Master's Scholarship - Anatolia Pakistan Friendship Council\nBenefits: full tuition, 800 euro monthly stipend, health insurance, return ticket\nConditions:\n - Pakistani citizen, under 30 years of age\n - Bachelor's degree with 75% marks or above\n - Ability to study in English\nThe number of scholarships is 20, with 7.5% kept for Balochistan and 6% for AJK. The remaining seats are open to all.\nDocuments to be uploaded: CNIC or passport, bachelor's transcript, motivation letter\nThe application portal will remain open until 5 pm on 10 March 2027.\nInterviews are expected in April 2027.",
+   "expect": {
+    "deadline": "2027-03-10",
+    "minDegreePercent": 75,
+    "maxAge": 29,
+    "requiredDocs": [
+     "id"
+    ]
+   }
+  }
+ ],
+ "papers": [
+  {
+   "id": "matric1",
+   "text": "BOARD OF INTERMEDIATE & SECONDARY EDUCATION, SAHIWAL\nSECONDARY SCHOOL CERTIFICATE (ANNUAL) EXAMINATION 2023\nRESULT CARD\nRoll No: 000123    Group: SCIENCE\nName: BILAL HASSAN QURESHI\nFather's Name: TARIQ MEHMOOD QURESHI\nDate of Birth: 14-03-2007\nMarks Obtained: 957/1100\nGrade: A+    Status: PASS",
+   "expect": {
+    "type": "matric",
+    "name": "Bilal Hassan Qureshi",
+    "fatherName": "Tariq Mehmood Qureshi",
+    "dob": "2007-03-14",
+    "percent": 87.0
+   }
+  },
+  {
+   "id": "matric2",
+   "text": "Federal Board of Intermediate and Secondary Education, Islamabad\nSSC Part II Marks Sheet\nCandidate - Ayesha Noreen\nFather - Muhammad Saleem Akhtar\nBorn on - 2 July 2006\nEnglish 131, Urdu 128, Mathematics 142, Physics 135\nTotal Marks - 1100\nMarks Obtained - 902\nResult - Passed in Grade A1",
+   "expect": {
+    "type": "matric",
+    "name": "Ayesha Noreen",
+    "fatherName": "Muhammad Saleem Akhtar",
+    "dob": "2006-07-02",
+    "percent": 82.0
+   }
+  },
+  {
+   "id": "matric3",
+   "text": "BISE MARDAN\nCertified that Hamza Khan S/O Gul Zaman Khan\nof Government High School Katlang\nhas passed the Secondary School Certificate Examination held in 2022 as a regular candidate.\nHe secured 814 marks out of 1100 and was placed in Grade A.\nHis date of birth as per admission form is 21/11/2005.\nController of Examinations",
+   "expect": {
+    "type": "matric",
+    "name": "Hamza Khan",
+    "fatherName": "Gul Zaman Khan",
+    "dob": "2005-11-21",
+    "percent": 74.0
+   }
+  },
+  {
+   "id": "matric4",
+   "text": "Board of Secondary Education Karachi\nS.S.C. Part-II (Class X) Science Group - Annual 2024\nSeat No. 000456\nStudent's Name : Mahnoor Fatima Siddiqui\nFather's Name : Asim Raza Siddiqui\nPercentage : 83.45%\nGrade : A-ONE",
+   "expect": {
+    "type": "matric",
+    "name": "Mahnoor Fatima Siddiqui",
+    "fatherName": "Asim Raza Siddiqui",
+    "percent": 83.45
+   }
+  },
+  {
+   "id": "matric5",
+   "text": "SECONDARY SCHOOL CERTIFICATE\nBalochistan Board of Intermediate & Secondary Education, Quetta\nSession: 2021 (Annual)\nName of Candidate        Naseebullah Kakar\nFather's Name            Abdul Wadood Kakar\nDate of Birth            05-Jan-2005\nMarks                    688 out of 1100\nDivision                 First",
+   "expect": {
+    "type": "matric",
+    "name": "Naseebullah Kakar",
+    "fatherName": "Abdul Wadood Kakar",
+    "dob": "2005-01-05",
+    "percent": 62.55
+   }
+  },
+  {
+   "id": "matric6",
+   "text": "BISE GUJRANWALA - ONLINE RESULT\nMATRIC 10th CLASS 2025\nROLL NUMBER -- 000789\nNAME -- ZAINAB ARSHAD\nD/O -- ARSHAD ALI BUTT\nOBTAINED MARKS -- 1068\nTOTAL MARKS -- 1200\nSTATUS -- PASS",
+   "expect": {
+    "type": "matric",
+    "name": "Zainab Arshad",
+    "fatherName": "Arshad Ali Butt",
+    "percent": 89.0
+   }
+  },
+  {
+   "id": "matric7",
+   "text": "Provisional Certificate\nMirpur Board of Intermediate and Secondary Education (AJK)\nThis is to certify that Usman Rafique, son of Muhammad Rafique, born 30th August 2007, appeared in the Matriculation (Science) Annual Examination 2024.\nHe was declared successful with 1001/1200 marks.\nPrepared by: Section Clerk\nChecked by: Assistant Controller",
+   "expect": {
+    "type": "matric",
+    "name": "Usman Rafique",
+    "fatherName": "Muhammad Rafique",
+    "dob": "2007-08-30",
+    "percent": 83.42
+   }
+  },
+  {
+   "id": "matric8",
+   "text": "DETAILED MARKS CERTIFICATE\nSECONDARY SCHOOL (9th + 10th)\nBoard: BISE Larkana\nCandidate's Name: Sanam Bhutto Channa\nFather's / Guardian's Name: Ghulam Rasool Channa\nD.O.B.: 1998.12.09\nMax. Marks: 850\nMarks Secured: 612\nPercentage of Marks: 72.00",
+   "expect": {
+    "type": "matric",
+    "name": "Sanam Bhutto Channa",
+    "fatherName": "Ghulam Rasool Channa",
+    "dob": "1998-12-09",
+    "percent": 72.0
+   }
+  },
+  {
+   "id": "inter1",
+   "text": "BOARD OF INTERMEDIATE & SECONDARY EDUCATION, MULTAN\nHIGHER SECONDARY SCHOOL CERTIFICATE - ANNUAL 2025\nName: FARHAN ALI WARRAICH\nFather Name: LIAQUAT ALI WARRAICH\nGroup: PRE-ENGINEERING\nMarks Obtained: 942/1100\nGrade: A+\nResult: PASS",
+   "expect": {
+    "type": "inter",
+    "name": "Farhan Ali Warraich",
+    "fatherName": "Liaquat Ali Warraich",
+    "percent": 85.64
+   }
+  },
+  {
+   "id": "inter2",
+   "text": "FBISE Islamabad\nHSSC Part-I & II Marks Certificate, Second Annual 2024\nName of student - Hira Batool\nFather's name - Syed Imran Haider\nDOB - 17 April 2006\nPre-Medical Group\nAggregate: 873 out of 1100\nDate of issue - 12 January 2025",
+   "expect": {
+    "type": "inter",
+    "name": "Hira Batool",
+    "fatherName": "Syed Imran Haider",
+    "dob": "2006-04-17",
+    "percent": 79.36
+   }
+  },
+  {
+   "id": "inter3",
+   "text": "BISE Peshawar\nIntermediate Examination (F.Sc) 2023\nIt is certified that Mr. Salman Afridi son of Haji Sher Afridi, a student of Islamia Model College, has passed the Intermediate Examination.\nTotal marks: 1100\nObtained marks: 779\nPercentage: 70.82%\nGrade: A",
+   "expect": {
+    "type": "inter",
+    "name": "Salman Afridi",
+    "fatherName": "Haji Sher Afridi",
+    "percent": 70.82
+   }
+  },
+  {
+   "id": "inter4",
+   "text": "Board of Intermediate Education Karachi\nH.S.C. Part II, Commerce Group, Annual Examinations 2022\nMarks Sheet\nSeat No: 000321\nCandidate: Rabia Yousuf\nFather: Yousuf Memon\nMarks: 655/1100\nGrade: C",
+   "expect": {
+    "type": "inter",
+    "name": "Rabia Yousuf",
+    "fatherName": "Yousuf Memon",
+    "percent": 59.55
+   }
+  },
+  {
+   "id": "inter5",
+   "text": "RESULT CARD - F.A. (HUMANITIES)\nBISE Dera Ghazi Khan, Annual 2024\nRoll No. 000654\nSHAHID IQBAL S/O MUHAMMAD IQBAL KHOSA\nDate of Birth: 08-10-2005\nPart-I: 361\nPart-II: 389\nGrand Total: 750 / 1100",
+   "expect": {
+    "type": "inter",
+    "name": "Shahid Iqbal",
+    "fatherName": "Muhammad Iqbal Khosa",
+    "dob": "2005-10-08",
+    "percent": 68.18
+   }
+  },
+  {
+   "id": "inter6",
+   "text": "INTER BOARDS COORDINATION - EQUIVALENCE CERTIFICATE\nHolder's Name: Danyal Ahmad Sheikh\nFather's Name: Kamran Ahmad Sheikh\nQualification: GCE Advanced Level (three subjects)\nEquivalent to: Higher Secondary School Certificate (Pre-Engineering)\nEquivalence Marks: 924 out of 1100\nPercentage: 84%",
+   "expect": {
+    "type": "inter",
+    "name": "Danyal Ahmad Sheikh",
+    "fatherName": "Kamran Ahmad Sheikh",
+    "percent": 84.0
+   }
+  },
+  {
+   "id": "inter7",
+   "text": "Higher Secondary School Certificate\nBoard of Intermediate and Secondary Education Abbottabad\nStudent Name ..... Laiba Gul Tanoli\nFather Name ..... Shafqat Hussain Tanoli\nBirth Date ..... 25.02.2006\nObtained ..... 1003\nOut of ..... 1200\nYear ..... 2024",
+   "expect": {
+    "type": "inter",
+    "name": "Laiba Gul Tanoli",
+    "fatherName": "Shafqat Hussain Tanoli",
+    "dob": "2006-02-25",
+    "percent": 83.58
+   }
+  },
+  {
+   "id": "inter8",
+   "text": "BISE RAWALPINDI\nICS (Computer Science) 12th Class Result, 2nd Annual 2023\nRoll # 000987\nName = Muhammad Talha Kiani\nFather = Raja Nadeem Kiani\nMarks = 801/1100 (72.82%)\nRemarks = Pass, Grade A",
+   "expect": {
+    "type": "inter",
+    "name": "Muhammad Talha Kiani",
+    "fatherName": "Raja Nadeem Kiani",
+    "percent": 72.82
+   }
+  },
+  {
+   "id": "id1",
+   "text": "ISLAMIC REPUBLIC OF PAKISTAN\nNATIONAL IDENTITY CARD\nName: Adeel Shahzad\nFather Name: Khalid Shahzad\nGender: M    Country of Stay: Pakistan\nIdentity Number: 00000-0000000-0\nDate of Birth: 19.05.2003\nDate of Issue: 02.06.2021\nDate of Expiry: 02.06.2031",
+   "expect": {
+    "type": "id",
+    "name": "Adeel Shahzad",
+    "fatherName": "Khalid Shahzad",
+    "dob": "2003-05-19"
+   }
+  },
+  {
+   "id": "id2",
+   "text": "PAKISTAN National Identity Card\nName\nSumaira Kanwal\nFather Name\nGhulam Mustafa Awan\nIdentity Number   00000-0000000-0\nDate of Birth   27.09.2002\nDate of Issue   14.10.2020\nDate of Expiry   14.10.2030",
+   "expect": {
+    "type": "id",
+    "name": "Sumaira Kanwal",
+    "fatherName": "Ghulam Mustafa Awan",
+    "dob": "2002-09-27"
+   }
+  },
+  {
+   "id": "id3",
+   "text": "NADRA\nCHILD REGISTRATION CERTIFICATE (FORM-B)\nChild's Name: Ibrahim Nawaz\nFather's Name: Shah Nawaz Baloch\nMother's Name: Rukhsana Bibi\nDate of Birth: 11-06-2009\nRegistration No: 00000-0000000-0\nGender: Male",
+   "expect": {
+    "type": "id",
+    "name": "Ibrahim Nawaz",
+    "fatherName": "Shah Nawaz Baloch",
+    "dob": "2009-06-11"
+   }
+  },
+  {
+   "id": "id4",
+   "text": "Smart National Identity Card (copy)\nCNIC No - 00000-0000000-0\nName - Waqas Ahmed Lodhi\nS/O - Naveed Ahmed Lodhi\nDOB - 03 March 2001\nIssued - 15 April 2019\nValid upto - 15 April 2029",
+   "expect": {
+    "type": "id",
+    "name": "Waqas Ahmed Lodhi",
+    "fatherName": "Naveed Ahmed Lodhi",
+    "dob": "2001-03-03"
+   }
+  },
+  {
+   "id": "id5",
+   "text": "Government of Pakistan\nNational Database and Registration Authority\nB-Form / CRC\nApplicant: Shah Nawaz (Father)\nName of Child: Kinza Shah\nFather Name: Shah Nawaz\nBorn: 24 December 2008\nCRC No. 00000-0000000-0\nIssued on 9 January 2015",
+   "expect": {
+    "type": "id",
+    "name": "Kinza Shah",
+    "fatherName": "Shah Nawaz",
+    "dob": "2008-12-24"
+   }
+  },
+  {
+   "id": "id6",
+   "text": "COMPUTERIZED NATIONAL IDENTITY CARD\nHolder's Name : Rehan Gul\nFather's Name : Zar Gul\nSex : Male\nCard Number : 11111-1111111-1\nDate of Birth : 30/01/2000\nExpiry : 12/02/2028",
+   "expect": {
+    "type": "id",
+    "name": "Rehan Gul",
+    "fatherName": "Zar Gul",
+    "dob": "2000-01-30"
+   }
+  },
+  {
+   "id": "id7",
+   "text": "PAKISTAN - IDENTITY CARD\nFiza Mirza\nD/O Javed Mirza\nIdentity No. 00000-0000000-0\nBirth date 1999-08-16\nIssue date 2017-09-01\nExpiry date 2027-09-01",
+   "expect": {
+    "type": "id",
+    "dob": "1999-08-16",
+    "name": "Fiza Mirza",
+    "fatherName": "Javed Mirza"
+   }
+  },
+  {
+   "id": "id8",
+   "text": "National Identity Card for Overseas Pakistanis (NICOP)\nName: Omar Farooq Janjua\nFather Name: Farooq Azam Janjua\nCountry of Stay: Oman\nIdentity Number: 00000-0000000-0\nDate of Birth: 07-Nov-2004\nDate of Issue: 20-Dec-2022\nDate of Expiry: 19-Dec-2032",
+   "expect": {
+    "type": "id",
+    "name": "Omar Farooq Janjua",
+    "fatherName": "Farooq Azam Janjua",
+    "dob": "2004-11-07"
+   }
+  },
+  {
+   "id": "domicile1",
+   "text": "OFFICE OF THE DEPUTY COMMISSIONER, JHANG\nCERTIFICATE OF DOMICILE\nName: Asad Ullah Sial\nFather's Name: Rehmat Ullah Sial\nDistrict: Jhang\nProvince: Punjab\nDate of Birth: 12-08-2004\nDated: 20-01-2023",
+   "expect": {
+    "type": "domicile",
+    "name": "Asad Ullah Sial",
+    "fatherName": "Rehmat Ullah Sial",
+    "dob": "2004-08-12",
+    "province": "punjab"
+   }
+  },
+  {
+   "id": "domicile2",
+   "text": "Domicile Certificate (Form P-1)\nIssued under the Pakistan Citizenship Act\nCertified that Marvi Soomro daughter of Abdul Hameed Soomro is a permanent resident of Taluka Kandiaro, District Naushahro Feroze, Sindh.\nParticulars were verified by the Mukhtiarkar.\nCertificate No. 000-DC\nDistrict Magistrate",
+   "expect": {
+    "type": "domicile",
+    "name": "Marvi Soomro",
+    "fatherName": "Abdul Hameed Soomro",
+    "province": "sindh"
+   }
+  },
+  {
+   "id": "domicile3",
+   "text": "DISTRICT ADMINISTRATION SWAT\nDOMICILE\nApplicant's Name - Junaid Yousafzai\nFather's Name - Bakht Zada Yousafzai\nAddress - Mohalla Usmanabad, Mingora\nProvince - KPK\nIssued on - 6 May 2024",
+   "expect": {
+    "type": "domicile",
+    "name": "Junaid Yousafzai",
+    "fatherName": "Bakht Zada Yousafzai",
+    "province": "khyber pakhtunkhwa"
+   }
+  },
+  {
+   "id": "domicile4",
+   "text": "GOVERNMENT OF BALOCHISTAN\nOffice of the Deputy Commissioner Khuzdar\nLocal / Domicile Certificate\nThis is to certify that Mr. Murad Bakhsh S/O Allah Bakhsh Mengal is a local resident of Tehsil Wadh, District Khuzdar.\nTribe: Mengal\nDate of issue: 15 March 2022",
+   "expect": {
+    "type": "domicile",
+    "name": "Murad Bakhsh",
+    "fatherName": "Allah Bakhsh Mengal",
+    "province": "balochistan"
+   }
+  },
+  {
+   "id": "domicile5",
+   "text": "ICT ADMINISTRATION\nDomicile Certificate\nName: Saba Anwar\nFather: Anwar ul Haq Satti\nDate of Birth: 22nd October 2005\nPlace of Domicile: Islamabad Capital Territory\nResiding since: birth\nSigned: Assistant Commissioner",
+   "expect": {
+    "type": "domicile",
+    "name": "Saba Anwar",
+    "fatherName": "Anwar ul Haq Satti",
+    "dob": "2005-10-22",
+    "province": "islamabad"
+   }
+  },
+  {
+   "id": "domicile6",
+   "text": "OFFICE OF THE DEPUTY COMMISSIONER SKARDU\nDOMICILE CERTIFICATE\nName of applicant: Ali Raza Balti\nName of father: Hussain Ali Balti\nVillage: Hussainabad\nRegion: G.B.\nMarital status: Single",
+   "expect": {
+    "type": "domicile",
+    "name": "Ali Raza Balti",
+    "fatherName": "Hussain Ali Balti",
+    "province": "gilgit-baltistan"
+   }
+  },
+  {
+   "id": "domicile7",
+   "text": "AZAD GOVERNMENT OF THE STATE OF JAMMU & KASHMIR\nOffice of the Deputy Commissioner, Bagh\nDOMICILE CERTIFICATE\nFull Name :: Nimra Sardar\nFather Name :: Sardar Aftab Khan\nDate of Birth :: 04 February 2006\nDistrict :: Bagh, AJK",
+   "expect": {
+    "type": "domicile",
+    "name": "Nimra Sardar",
+    "fatherName": "Sardar Aftab Khan",
+    "dob": "2006-02-04",
+    "province": "azad jammu and kashmir"
+   }
+  },
+  {
+   "id": "domicile8",
+   "text": "CERTIFICATE OF DOMICILE\nI hereby certify that Tahir Mehmood son of Allah Ditta has been living in Chak No. 45, Tehsil Hasilpur, District Bahawalpur, Punjab for more than ten years.\nHe has declared his intention to live there permanently.\nDate: 11/09/2021\nDeputy Commissioner Bahawalpur",
+   "expect": {
+    "type": "domicile",
+    "name": "Tahir Mehmood",
+    "fatherName": "Allah Ditta",
+    "province": "punjab"
+   }
+  },
+  {
+   "id": "income1",
+   "text": "OFFICE OF THE TEHSILDAR, CHINIOT\nINCOME CERTIFICATE\nName: Riaz Hussain\nFather's Name: Muhammad Hussain\nOccupation: Labourer\nMonthly Income: Rs. 32,000/-\nDated: 14-09-2026",
+   "expect": {
+    "type": "income",
+    "name": "Riaz Hussain",
+    "fatherName": "Muhammad Hussain",
+    "monthlyIncome": 32000
+   }
+  },
+  {
+   "id": "income2",
+   "text": "TO WHOM IT MAY CONCERN\nThis is to certify that Mr. Ghulam Abbas S/O Khuda Bakhsh is a small farmer of village Pir Jo Goth.\nHis total income from all sources is Rs. 420,000 per annum.\nThis income certificate is issued on his request for scholarship purposes.\nMukhtiarkar (Revenue)",
+   "expect": {
+    "type": "income",
+    "name": "Ghulam Abbas",
+    "fatherName": "Khuda Bakhsh",
+    "monthlyIncome": 35000
+   }
+  },
+  {
+   "id": "income3",
+   "text": "SALARY / INCOME CERTIFICATE\nCrescent Hosiery Mills, Faisalabad\nEmployee - Nasir Jameel\nFather's Name - Jameel Ahmad\nDesignation - Machine Operator\nGross Salary - PKR 46,500 per month\nDate - 3 August 2026",
+   "expect": {
+    "type": "income",
+    "name": "Nasir Jameel",
+    "fatherName": "Jameel Ahmad",
+    "monthlyIncome": 46500
+   }
+  },
+  {
+   "id": "income4",
+   "text": "CERTIFICATE OF INCOME\nCertified that Mst. Zubaida Khatoon, widow, resident of Union Council 12, Nowshera, has a monthly income of Rs. 28,500 only.\nShe supports five children.\nVerified by the Halqa Patwari.\nDate: 19 October 2026\nAssistant Commissioner, Nowshera",
+   "expect": {
+    "type": "income",
+    "name": "Zubaida Khatoon",
+    "monthlyIncome": 28500
+   }
+  },
+  {
+   "id": "income5",
+   "text": "INCOME CERTIFICATE\nApplicant Name: Maryam Akbar\nFather / Guardian: Akbar Ali Hazara\nSource of Income: General store\nAnnual Income: Rs. 6.6 lakh\nPurpose: University fee concession\nIssued by: Tehsil Office, Quetta City",
+   "expect": {
+    "type": "income",
+    "name": "Maryam Akbar",
+    "fatherName": "Akbar Ali Hazara",
+    "monthlyIncome": 55000
+   }
+  },
+  {
+   "id": "income6",
+   "text": "Government of the Punjab, Revenue Department\nFamily Income Certificate\nSr. No. 0045\nName of head of family ... Shabbir Hussain Gondal\nSon of ... Noor Hussain Gondal\nMembers of family ... 7\nAverage income per month ... Rs 50,000\nAgricultural land ... 3 acres",
+   "expect": {
+    "type": "income",
+    "name": "Shabbir Hussain Gondal",
+    "fatherName": "Noor Hussain Gondal",
+    "monthlyIncome": 50000
+   }
+  },
+  {
+   "id": "income7",
+   "text": "INCOME CERTIFICATE\nIt is certified that Pervaiz Masih son of Yaqoob Masih works as a sanitary worker with the Municipal Committee.\nHe earns thirty eight thousand rupees (Rs. 38,000) per month.\nHe has no other source of income.\nChief Officer, Municipal Committee Kamoke",
+   "expect": {
+    "type": "income",
+    "name": "Pervaiz Masih",
+    "fatherName": "Yaqoob Masih",
+    "monthlyIncome": 38000
+   }
+  },
+  {
+   "id": "income8",
+   "text": "DISTRICT ADMINISTRATION HUNZA\nIncome Certificate\nName = Karim Shah\nFather's name = Niyat Shah\nYearly income (Rs.) = 540,000\nProfession = Hotel cook\nIssue date = 27-05-2026",
+   "expect": {
+    "type": "income",
+    "name": "Karim Shah",
+    "fatherName": "Niyat Shah",
+    "monthlyIncome": 45000
+   }
+  }
+ ]
+}

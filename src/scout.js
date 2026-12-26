@@ -6,8 +6,8 @@ const LEVEL_RULE = { matric: "minMatricPercent", inter: "minInterPercent", degre
 
 // --- last date ----------------------------------------------------------
 
-const EXTENDED = /\b(extended|extension|revised|new (?:last|closing|due) date)\b/i;
-const LAST_DATE = /\b(last (?:date|day)|deadline|clos(?:ing|es?|ed)\b|final (?:date|day)|cut-?off|(?:window|portal|registration|admissions?|appl(?:y|ications?))\b.{0,40}\b(?:end|open|till|until|to|from)s?|due date|apply (?:online )?(?:by|before|till|until)|(?:submit(?:ted)?|submission|reach(?:es)?|receiv(?:e|ed)|accept(?:ed)?|send|sent|post(?:ed)?|deposit(?:ed)?)\b.{0,50}\b(?:by|before|till|until|up ?to|ends?)|on or before|(?:not|no) later than|latest by|(?:appl(?:y|ications?)|forms?)\b.{0,80}\b(?:by|before|till|until|up ?to|ends?|invited))\b/i;
+const EXTENDED = /\b(extended|extension|revised|previously|now be read|instead of|new (?:last|closing|due) date)\b/i;
+const LAST_DATE = /\b(last (?:date|day)|deadline|clos(?:ing|es?|ed)\b|final (?:date|day)|cut-?off|(?:window|portal|registration|admissions?|appl(?:y|ications?))\b.{0,40}\b(?:end|open|till|until|to|from)s?|due date|apply (?:online )?(?:by|before|till|until)|(?:submit(?:ted)?|submission|reach(?:es)?|receiv(?:e|ed)|accept(?:ed)?|send|sent|post(?:ed)?|deposit(?:ed)?)\b.{0,50}\b(?:by|before|till|until|up ?to|ends?)|on or before|(?:not|no) later than|latest by|(?:appl(?:y|ications?)|forms?)\b.{0,80}\b(?:by|before|till|until|up ?to|ends?|invited)|(?:received|submitted|sent) after)\b/i;
 const RANGE = /\b(window|open|from|between|start)\b/i;
 const OTHER_DATE = /\b(test|interview|result|merit list|announce|classes|commence|orientation|fee (?:deposit|submission|payment)|hard cop(?:y|ies)|as on|as of|born|issued|advertis)/i;
 
@@ -36,8 +36,8 @@ function readDeadline(lines) {
 
 // --- income -------------------------------------------------------------
 
-const INCOME = /\b(incomes?|earn(?:s|ing|ings)?|salar(?:y|ies))\b/i;
-const AT_MOST = /(not (?:be )?(?:more|exceed|above|over|greater)|(?:do|does|must|should|shall|may) not (?:exceed|cross|be (?:more|above|over|higher))|no more|less than|lower than|up ?to|below|under|within|maxim|\bmax\b|ceiling|limit|\bcap(?:ped)?\b|or (?:less|below|lower|under)|(?:no|not) (?:higher|above|beyond|over)|(?:not|never) cross|beneath|at most|equal to or less|smaller than|≤|<|threshold|not exceeding|exceeding .* not eligible)/i;
+const INCOME = /\b(incomes?|earn(?:s|ing|ings)?|salar(?:y|ies)|pay of|living on)\b/i;
+const AT_MOST = /(not (?:be )?(?:more|exceed|above|over|greater)|(?:do|does|must|should|shall|may) not (?:exceed|cross|be (?:more|above|over|higher))|no more|less than|lower than|up ?to|below|under|within|maxim|\bmax\b|ceiling|limit|\bcap(?:ped)?\b|or (?:less|below|lower|under)|(?:no|not) (?:higher|above|beyond|over)|(?:not|never) cross|beneath|at most|earn more than .* not eligible|equal to or less|smaller than|≤|<|threshold|not exceeding|exceeding .* not eligible)/i;
 
 function readIncome(lines) {
   for (const [i, l] of lines.entries()) {
@@ -60,6 +60,12 @@ function pairPercents(l) {
   const percents = [...l.matchAll(/(\d{2}(?:\.\d+)?)(?:\s*%|\s*per\s?cent\b)/gi)].filter((m) => !/\d/.test(l[m.index - 1] || "")).map((m) => ({ value: Number(m[1]), index: m.index, end: m.index + m[0].length }));
   const levels = findLevels(l);
   if (!percents.length) return [];
+  // "Intermediate: 55% in Matric" asks for matric marks, whatever stands before the number.
+  const direct = percents.map((p) => {
+    const m = l.slice(p.end).match(/^\s*(?:marks\s+)?in\s+(?:the\s+)?([\w./]+)/i);
+    return m ? findLevels(m[1]).map((x) => x.level) : [];
+  });
+  if (levels.length && percents.length === 1 && direct[0].length && percents[0].index > levels[0].index) return [{ value: percents[0].value, levels: levels.some((x) => x.index > percents[0].end + 30) ? levels.filter((x) => x.index > percents[0].end).map((x) => x.level) : direct[0], around: l }];
   // "60% in Matric and 70% in FSc" names the level after the number; "Matric 60%, FSc 70%" before it.
   const after = !levels.length || percents[0].index < levels[0].index;
   return percents.map((p, i) => {
@@ -92,12 +98,16 @@ function readMarks(lines) {
 
 // --- age ----------------------------------------------------------------
 
-const AGE = /\b(age|aged|ages|years old|years of age|(?:older|younger) than|years (?:or|and) (?:younger|older|below|under))\b/i;
+const AGE = /\b(age|(?:be|are|is) (?:under|below) \d{2}(?= (?:when|on|at|by|years))|aged|ages|years old|years of age|(?:older|younger) than|years (?:or|and) (?:younger|older|below|under))\b/i;
 
 /** The largest whole age a line allows, or null when it only sets a minimum. */
 export function maxAgeIn(l) {
   if (!AGE.test(l)) return null;
   const n = (re) => { const m = l.match(re); return m ? Number(m[1]) : null; };
+  const barred = l.match(/\b(?:over|above|older than|more than|exceeding)\s+(\d{2})\b.*\b(?:not eligible|cannot apply|can not apply|will not be|need not apply)/i);
+  if (barred) return Number(barred[1]);
+  const limit = n(/\b(?:age limit|upper age)\D{0,12}(\d{2})\s*years?\b/i);
+  if (limit && !/\b(at least|minimum)\b/i.test(l)) return limit;
   const range = l.match(/(\d{2})\s*(?:years?)?\s*(?:-|–|—|to|and)\s*(\d{2})\b(?!\s*[-/.]\s*\d)/i);
   if (range && Number(range[2]) > Number(range[1]) && Number(range[2]) < 70) return Number(range[2]);
   const most = n(/(?:not\s+(?:be\s+)?(?:more|older|over|above|greater|exceed(?:ing)?)(?:\s+than)?|no(?:t)?\s+(?:more|older)\s+than|exceed(?:ing)?|maximum(?:\s+age)?(?:\s+limit)?|max\.?(?:\s+age)?|up\s?to|upper age(?:\s+limit)?)\D{0,25}?(\d{2})\b/i);
@@ -124,7 +134,7 @@ function readAge(lines) {
 
 // --- domicile -----------------------------------------------------------
 
-const DOMICILE = /\b(domiciled?|permanent residents?|residents? of|bonafide|belong(?:s|ing)? to|hail(?:ing)? from|(?:students?|applicants?|candidates?|boys|girls|youth|those|families) (?:only )?(?:from|of|living in|residing in|based in)|only for|resid(?:e|ing) in|living in)\b/i;
+const DOMICILE = /\b(domiciled?|permanent residents?|residents? of|bonafide|belong(?:s|ing)? to|hail(?:ing)? from|(?:students?|applicants?|candidates?|(?:young )?people|boys|girls|youth|those|families) (?:only )?(?:from|of|living in|residing in|based in)|only for|resid(?:e|ing) in|living in)\b/i;
 const ONLY_NOT = /\b(except|excluding|other than|excluded|not eligible|cannot apply|can not apply|barring)\b/i;
 const BULLET = /^(?:[-•*●▪·–o]\s|\(?[\divx]{1,4}[.)]\s)/i;
 
@@ -150,7 +160,7 @@ function readDomicile(lines) {
 
 // --- papers -------------------------------------------------------------
 
-const PAPERS_HEAD = /\b(required documents|documents? (?:required|needed|to (?:be )?(?:attach|submit|bring|upload))|(?:following|supporting|necessary) (?:documents|papers)|documents?\s*:|checklist|papers? (?:required|to attach))/i;
+const PAPERS_HEAD = /\b(required documents|(?:attachments|enclosures|papers|documents) (?:needed|required|to be \w+)|list of (?:documents|papers)|documents? (?:required|needed|to (?:be )?(?:attach|submit|bring|upload))|(?:following|supporting|necessary) (?:documents|papers)|documents?\s*:|checklist|papers? (?:required|to attach))/i;
 const PAPERS_ASK = /\b(attach(?:ed)?|enclos(?:e|ed|ing)|along with|copies of|copy of|photocop(?:y|ies)|submit|bring|upload|provide|accompanied by|attested)\b/i;
 
 /** Which papers a line names. */
@@ -158,7 +168,7 @@ function papersIn(l) {
   const out = findLevels(l).map((x) => x.level).filter((x) => x !== "degree");
   if (/\b(cnics?|nic|nicop|b[\s-]?form|form[\s-]?b|bay[\s-]?form|(?:national )?identity cards?|id cards?|smart card|child registration certificate)\b/i.test(l)) out.push("id");
   if (/\bdomicile\b/i.test(l)) out.push("domicile");
-  if (/\b(income (?:certificate|proof|statement|affidavit|slip)|(?:salary|pay) (?:slips?|certificate)|(?:proof|certificate|affidavit|evidence|statement) of (?:\w+['’]?s? ){0,3}(?:monthly |annual )?income)\b/i.test(l)) out.push("income");
+  if (/\b(income (?:certificate|proof|statement|affidavit|slip)|(?:salary|pay|wage) (?:slips?|certificate)|(?:proof|certificate|affidavit|evidence|statement) of (?:\w+['’]?s? ){0,3}(?:monthly |annual )?income)\b/i.test(l)) out.push("income");
   return out;
 }
 

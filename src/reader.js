@@ -23,10 +23,10 @@ function typeOf(text) {
 const LABELS = [
   ["fatherName", /\b(?:father|guardian|parent)(?:\s*\/\s*(?:guardian|husband))?(?:['’`]?s)?(?:\s*\/\s*husband(?:['’`]?s)?)?\s*name\b/i],
   ["fatherName", /\b(?:name of (?:the )?(?:father|guardian)|s\/o|d\/o|w\/o|c\/o|son\s*\/\s*daughter of|(?:son|daughter|wife|ward) of)(?!\w)/i],
-  ["fatherName", /^(?:father|guardian)\b(?=\s*[:\-–=])/i],
-  ["name", /\bname of (?:the )?(?:candidate|applicant|student|holder|card ?holder|examinee|child|person|employee|citizen|bearer|earner)\b/i],
+  ["fatherName", /^(?:father|guardian)(?:\s*\/\s*(?:father|guardian))?\b(?=\s*[:\-–=])/i],
+  ["name", /\bname of (?:the )?(?:candidate|applicant|student|holder|card ?holder|examinee|child|head of (?:the )?family|head of household|person|employee|citizen|bearer|earner)\b/i],
   ["name", /\b(?:candidate|applicant|student|holder|examinee|child|full|employee)(?:['’`]?s)?\s*name\b/i],
-  ["name", /^(?:name|candidate|applicant|student|holder)\b(?=\s*[:\-–=.]|\s+[A-Z]|\s*$)/i],
+  ["name", /^(?:name|candidate|applicant|student|holder|employee)\b(?=\s*[:\-–=.]|\s+[A-Z]|\s*$)/i],
   ["dob", /\b(?:date of birth|birth date|d\.?\s?o\.?\s?b\.?|born(?: on)?)(?!\w)/i],
   ["stop", /\b(?:roll (?:no|number)|registration (?:no|number)|reg\.? no|gender|sex|nationality|religion|address|district|tehsil|province|group|session|year|identity (?:no|number)|cnic(?: no| number)?|b-?form (?:no|number)|id (?:no|number)|date of (?:issue|expiry)|issue date|expiry|marks|grade|board|occupation|profession|designation|department|caste|resident of|r\/o|purpose|school|college|institution|total|obtained|percentage|serial no|certificate no)\b/i],
 ];
@@ -54,7 +54,7 @@ function marksFrom(lines) {
     if (hit) return hit;
   }
   let obtained = null, total = null;
-  for (const [l, no] of about) {
+  for (const [l, no] of lines.map((l, i) => [l, i + 1]).filter(([l]) => /\b(marks|total|obtained|secured|out of)\b/i.test(l))) {
     const text = l.replace(/,(?=\d{3})/g, "");
     const o = text.match(/(?:(?:marks\s+(?:obtained|secured)|(?:obtained|secured)(?:\s+marks)?))\D{0,12}(\d{2,4})\b/i);
     const t = text.match(/(?:total\s+marks|maximum\s+marks|max\.?\s+marks|marks\s+total|out\s+of|total)(?!\s+(?:marks\s+)?obtained)\D{0,12}(\d{3,4})\b/i);
@@ -95,9 +95,11 @@ export function readDocument(text, hint) {
       set("name", nameFrom(who), l, i + 1);
     }
     // "Ali Raza S/O Muhammad Raza" with nothing in front
+    if (i && /^(?:s\/o|d\/o|w\/o|(?:son|daughter|wife) of)\s/i.test(body) && !LABELS.some(([, re]) => re.test(lines[i - 1])) && !/\b(card|certificate|government|authority|pakistan|board)\b/i.test(lines[i - 1])) set("name", nameFrom(lines[i - 1]), lines[i - 1], i);
     const plain = !certify && body.match(/^([^:\d]{3,60}?),?\s+(?:s\/o|d\/o|w\/o|(?:son|daughter|wife) of)\s/i);
     if (plain && !LABELS.some(([, re]) => re.test(plain[1]))) set("name", nameFrom(plain[1]), l, i + 1);
     const hits = [];
+    const kin = /\((?:father|mother|guardian)\)/i.test(body);      // "Applicant: X (Father)" is not the student
     for (const [key, re] of LABELS) {
       for (const m of body.matchAll(new RegExp(re.source, "gi"))) {
         const end = m.index + m[0].length;
@@ -107,6 +109,7 @@ export function readDocument(text, hint) {
     hits.sort((a, b) => a.index - b.index);
     hits.forEach((h, k) => {
       const raw = body.slice(h.end, hits[k + 1]?.index ?? body.length);
+      if (h.key === "name" && kin) return;
       if (h.key === "name" || h.key === "fatherName") {
         let value = nameFrom(raw);
         // Some papers print the label on one line and the value on the next.

@@ -28,6 +28,21 @@ An optional model (any OpenAI-compatible API with your own key; Google's Gemini 
 
 The first phone run caught 39 of 40: Tesseract read the paper's border as a "|" before the income line, so the income wasn't found. Kaghaz said it couldn't read it rather than guessing, and the Reader now skips border marks at the start of a line. Because that fix was made after seeing this test set, treat the phone score as optimistic. Run it yourself with `npm run eval` (results in `eval/results.json`).
 
+### Wordings it had never seen
+
+The table above uses our own wording, so it says little about new ads. For a harder check, a separate AI agent that was not shown the code wrote 30 ads and 40 papers (typed text) in many styles, each with its right answers. "Fully right" means every rule or field in it was read correctly.
+
+| Version | Ads fully right | Ad rules right | Papers fully right |
+|---|---|---|---|
+| Before this work | 0 / 30 | 67 / 138 | 5 / 40 |
+| Rewritten without opening the set, first score | 13 / 30 | 113 / 138 | 31 / 40 |
+| More wordings added, knowing only the totals above | 18 / 30 | 124 / 138 | 33 / 40 |
+| After reading the failures and fixing them | 26 / 30 | 136 / 138 | 40 / 40 |
+
+**The second row is the fair number for wording Kaghaz has not met.** The last row is not a test any more, because the fixes were made while looking at the set. It is in `eval/blind.json`; run `npm run blind`. These ads are also made up, not real ones.
+
+A missed rule must never look like a passed one, so the page now lists ad lines that look like rules but could not be checked, and says so when it finds no last date.
+
 **A first look at real ads:** we gave the Scout the eligibility lines of two real PEEF scholarship pages (Master and Bachelor level, as listed on iub.edu.pk on 18 December 2026). It found the Punjab domicile rule and the income limits (Rs 40,000 and Rs 30,000 a month) on both. Its first try read "60% marks in BA/BSc" as an intermediate rule, so degree minimums are now passed to the student to check, and a line that exempts some students from the income limit is shown with the income flag. Two pages are only a start.
 
 **What this does not show:** the documents follow a few clean layouts and the ads were written by us, so real certificates, handwriting and real ads will be harder. The next test is real public ads and real-looking (but fake) papers in more layouts.
@@ -42,7 +57,8 @@ The first phone run caught 39 of 40: Tesseract read the paper's border as a "|" 
 
 ```
 npm install        # only for the Tesseract evaluation
-npm test           # 12 tests of the agents
+npm test           # 20 tests of the agents
+npm run blind      # score it on the 30 ads and 40 papers above
 npm run dataset    # rebuild the made-up test set
 npm run eval       # score it in text, scan and phone modes (a few minutes)
 python3 -m http.server 8080   # then open http://localhost:8080
@@ -54,4 +70,4 @@ Plain JavaScript modules, Tesseract.js 7 for reading photos, Python and Pillow f
 
 ## Licence
 
-MIT. Built by Ahmed.
+MIT. Built by Ahmed. An AI coding assistant wrote most of the code and tests, directed by Ahmed.

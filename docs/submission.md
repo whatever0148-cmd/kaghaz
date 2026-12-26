@@ -10,11 +10,13 @@
 
 **Tech stack:** Plain JavaScript on a static page (GitHub Pages), Tesseract.js 7 in the browser, optional OpenAI-compatible model (Google's Gemini API preset), Python and Pillow for the test set, Node's test runner.
 
-**Results:** On a made-up test set of 32 students, 3 ads and 40 seeded problems: 40 of 40 caught on typed text, on flat scans and on phone-style photos, with no false alarms. The phone score reached 40 after one fix found on this same set. The layouts and ads are our own, so real papers will be harder.
+**Results:** On a made-up test set of 32 students, 3 ads and 40 seeded problems: 40 of 40 caught on typed text, on flat scans and on phone-style photos, with no false alarms. The phone score reached 40 after one fix found on this same set. The layouts and ads are our own, so we also had a separate AI agent, which was not shown the code, write 30 ads and 40 papers in other styles. The first version read none of those ads and 5 of the papers fully right. The rewritten one read 113 of 138 ad rules and 31 of 40 papers right the first time it was scored. We then fixed what it missed, and the page now lists any ad line it could not check, so a missed rule never looks like a passed one.
 
 **Privacy:** No upload, no server, no database. ID numbers are masked before any agent sees them and their lines are never cropped. The key stays in the browser tab.
 
 **Third-party tools and data:** Tesseract.js (Apache-2.0) and its English data from jsDelivr; optional Gemini API; DejaVu fonts. All people, papers and ads in the demo and test set are made up and marked SAMPLE.
+
+**AI disclosure:** An AI coding assistant wrote most of the code and tests, directed by Ahmed.
 
 **Links:**
 - Live prototype: https://whatever0148-cmd.github.io/kaghaz/
